@@ -1,0 +1,534 @@
+export interface TimelineEntry {
+  id: number;
+  chapter: string;
+  title: string;
+  subtitle: string;
+  /** Edit this with your real year or timeframe (e.g. "2019") when ready */
+  dateLabel: string;
+  /** Edit this with your personal memory for this chapter */
+  description: string;
+  isSpecialPlace?: boolean;
+  specialQuote?: string;
+  /** Optional photo path in public/memories/ (e.g. "/memories/college-corner.jpg") */
+  optionalPhoto?: string;
+}
+
+export interface FunnyMemoryItem {
+  id: string;
+  category: string;
+  emoji: string;
+  /** Short teaser shown on the card face */
+  teaser: string;
+  /** Revealed when Sami clicks the card — edit with your real story */
+  revealNote: string;
+  tag: string;
+}
+
+export interface MemoryPhoto {
+  id: number;
+  /**
+   * Primary path inside public/memories/.
+   * Supported extensions: .jpg, .jpeg, .png, .webp (auto-checked if the primary file isn't found).
+   */
+  src: string;
+  /** Expected base filename shown in placeholder hints */
+  filename: string;
+  caption: string;
+  /** Optional editable memory date or location note */
+  note: string;
+  /** Controls visual rhythm in the masonry/polaroid layout */
+  orientation: 'portrait' | 'landscape' | 'square';
+  tiltDeg: number;
+}
+
+export interface FriendshipConfig {
+  meta: {
+    creator: string;
+    friend: string;
+    nickname: string;
+    approxYears: number;
+    /**
+     * Optional ISO start date (YYYY-MM-DD), e.g. "2019-07-15".
+     * Leave empty ("") if you prefer not to show an exact day count.
+     * When set, the Friendship Counter automatically calculates real days of friendship.
+     */
+    friendshipStartDate: string;
+    origin: string;
+    originFlag: string;
+    destination: string;
+    destinationFlag: string;
+    specialPlaceBengali: string;
+  };
+  hero: {
+    openingGreeting: string;
+    openingLead: string;
+    supportingText: string;
+    ctaLabel: string;
+    mainTitleLines: [string, string, string];
+    subtitle: string;
+    taglineBeforePlace: string;
+    taglineAfterPlace: string;
+    signature: string;
+  };
+  timeline: {
+    sectionEyebrow: string;
+    title: string;
+    subtitle: string;
+    entries: TimelineEntry[];
+  };
+  collegeCorner: {
+    eyebrow: string;
+    title: string;
+    bengaliHeading: string;
+    supportingText: string;
+    additionalLine: string;
+    /** Editable personal reflection about your special corner */
+    editableNote: string;
+    /** Optional real photograph path placed in public/memories/college-corner.jpg */
+    photoSrc: string;
+    photoCaption: string;
+  };
+  funnyMemories: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: FunnyMemoryItem[];
+  };
+  gallery: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    photos: MemoryPhoto[];
+  };
+  australiaJourney: {
+    eyebrow: string;
+    routeOrigin: string;
+    routeDestination: string;
+    bangladeshPhotoSrc: string;
+    bangladeshCaption: string;
+    australiaPhotoSrc: string;
+    australiaCaption: string;
+    heading: string;
+    paragraphs: string[];
+  };
+  letter: {
+    eyebrow: string;
+    title: string;
+    salutation: string;
+    paragraphs: string[];
+    signOffLead: string;
+    signOffName: string;
+  };
+  finalSurprise: {
+    buttonLabel: string;
+    eyebrow: string;
+    paragraphs: string[];
+    finalHeadlineLines: [string, string];
+    brothersMark: string;
+    closingMotto: string;
+    heartMessageLines: string[];
+  };
+  secretMessage: {
+    enabled: boolean;
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    /**
+     * Playful client-side password (case-insensitive).
+     * Change this to an inside word only Sami knows (e.g. a nickname or place).
+     */
+    password: string;
+    hint: string;
+    revealedHeading: string;
+    revealedMessage: string[];
+  };
+  music: {
+    /**
+     * Optional path to a copyright-safe audio file in public/audio/ (e.g. "/audio/theme.mp3").
+     * When left empty, the player uses a built-in original Web Audio ambient soundscape.
+     */
+    customAudioSrc: string;
+    trackTitle: string;
+    trackSubtitle: string;
+    defaultVolume: number;
+  };
+}
+
+export const friendshipConfig: FriendshipConfig = {
+  meta: {
+    creator: 'Nokib',
+    friend: 'Sami',
+    nickname: 'Sami',
+    approxYears: 7,
+    friendshipStartDate: '', // Set like "2019-06-01" to unlock the live exact days counter
+    origin: 'Bangladesh',
+    originFlag: '🇧🇩',
+    destination: 'Australia',
+    destinationFlag: '🇦🇺',
+    specialPlaceBengali: 'সরকারি আব্দুল জব্বার কলেজের কর্ণার',
+  },
+
+  hero: {
+    openingGreeting: 'HEY SAMI, BRO!',
+    openingLead: 'Before you fly away, I have something special for you.',
+    supportingText:
+      'Seven years of memories. Thousands of laughs. One brotherhood that distance cannot change.',
+    ctaLabel: "LET'S REVISIT OUR JOURNEY",
+    mainTitleLines: ['7 YEARS.', 'COUNTLESS MEMORIES.', 'ZERO DISTANCE.'],
+    subtitle: 'Two brothers. One unforgettable journey.',
+    taglineBeforePlace: 'From ',
+    taglineAfterPlace: ' to Australia. Brotherhood has no borders.',
+    signature: 'Made by Nokib, especially for Sami.',
+  },
+
+  timeline: {
+    sectionEyebrow: 'THE CHRONICLE',
+    title: 'Seven Years. One Brotherhood.',
+    subtitle:
+      'Every chapter holds moments that shaped who we are. Edit the dates and personal notes anytime in src/data/friendship.ts.',
+    entries: [
+      {
+        id: 1,
+        chapter: 'Chapter 01',
+        title: 'The Beginning',
+        subtitle: 'Where our story started.',
+        dateLabel: 'Year 1 · Editable Date',
+        description:
+          '[Editable note] Add your own memory of how you and Sami first met and started hanging out.',
+      },
+      {
+        id: 2,
+        chapter: 'Chapter 02',
+        title: 'Becoming Brothers',
+        subtitle: 'When ordinary friendship became something special.',
+        dateLabel: 'Year 2 · Editable Date',
+        description:
+          '[Editable note] Write about the moment a regular friendship turned into real brotherhood.',
+      },
+      {
+        id: 3,
+        chapter: 'Chapter 03',
+        title: 'The Crazy Days',
+        subtitle: 'Our funniest experiences.',
+        dateLabel: 'Year 3 · Editable Date',
+        description:
+          '[Editable note] Add your favorite wild stories, late hangouts, and unstoppable laughs here.',
+      },
+      {
+        id: 4,
+        chapter: 'Chapter 04',
+        title: 'Our Special Place',
+        subtitle: 'সরকারি আব্দুল জব্বার কলেজের কর্ণার',
+        dateLabel: 'Forever Spot · Editable Date',
+        description:
+          '[Editable note] Add your personal description of the hours spent at সরকারি আব্দুল জব্বার কলেজের কর্ণার.',
+        isSpecialPlace: true,
+        specialQuote:
+          'Some places are not just places. They become part of our story. And this corner will always remind us of seven unforgettable years.',
+        optionalPhoto: '/memories/college-corner.jpg',
+      },
+      {
+        id: 5,
+        chapter: 'Chapter 05',
+        title: 'The Unforgettable Memories',
+        subtitle: 'Moments worth keeping forever.',
+        dateLabel: 'Year 5 · Editable Date',
+        description:
+          '[Editable note] Capture the milestones and quiet days you never want either of you to forget.',
+      },
+      {
+        id: 6,
+        chapter: 'Chapter 06',
+        title: 'Brotherhood',
+        subtitle: 'Standing beside each other.',
+        dateLabel: 'Year 6 · Editable Date',
+        description:
+          '[Editable note] Reflect on the tough days and good days when you always had each other’s back.',
+      },
+      {
+        id: 7,
+        chapter: 'Chapter 07',
+        title: 'A New Chapter',
+        subtitle: "Sami's journey to Australia.",
+        dateLabel: 'Year 7 · New Horizon',
+        description:
+          'A flight across the ocean, a brand-new country, and big dreams ahead — with your brother cheering from home.',
+      },
+    ],
+  },
+
+  collegeCorner: {
+    eyebrow: 'CHAPTER OF NOSTALGIA',
+    title: 'OUR FOREVER PLACE',
+    bengaliHeading: 'সরকারি আব্দুল জব্বার কলেজের কর্ণার',
+    supportingText: 'One corner. Countless conversations. Unlimited memories.',
+    additionalLine:
+      "One day, we'll meet there again. Maybe older, maybe busier, but still the same two idiots.",
+    editableNote:
+      '[Editable personal memory] Add what made this exact corner unforgettable for both of you — the tea breaks, endless adda, or just standing there talking about life.',
+    photoSrc: '/memories/college-corner.jpg',
+    photoCaption: 'সরকারি আব্দুল জব্বার কলেজের কর্ণার — Optional real photo',
+  },
+
+  funnyMemories: {
+    eyebrow: 'TWO IDIOTS. ONE BROTHERHOOD.',
+    title: 'Things Only We Understand 😂',
+    subtitle:
+      'Tap any card to flip open a brotherhood vault slot. Replace the placeholders in src/data/friendship.ts with your real inside stories.',
+    items: [
+      {
+        id: 'inside-jokes',
+        category: 'Our Inside Jokes',
+        emoji: '😂',
+        teaser: 'One word, zero context, instant laughter.',
+        revealNote:
+          '[Editable placeholder] Drop the one inside joke that still makes both of you lose it immediately.',
+        tag: 'Classified #01',
+      },
+      {
+        id: 'funny-conversations',
+        category: 'Funny Conversations',
+        emoji: '🗣️',
+        teaser: 'Serious talks that turned ridiculous in 10 seconds.',
+        revealNote:
+          '[Editable placeholder] Add a real funny conversation or classic Sami quote here.',
+        tag: 'Classified #02',
+      },
+      {
+        id: 'random-adventures',
+        category: 'Random Adventures',
+        emoji: '🛵',
+        teaser: 'No plan, wrong turns, somehow the best day ever.',
+        revealNote:
+          '[Editable placeholder] Write about one of your spontaneous plans that became legendary.',
+        tag: 'Classified #03',
+      },
+      {
+        id: 'silly-arguments',
+        category: 'Silly Arguments',
+        emoji: '😤',
+        teaser: 'Debating completely pointless topics like lawyers.',
+        revealNote:
+          '[Editable placeholder] Mention the most ridiculous debate you two ever had.',
+        tag: 'Classified #04',
+      },
+      {
+        id: 'embarrassing-moments',
+        category: 'Embarrassing Moments',
+        emoji: '💀',
+        teaser: 'We agreed never to tell anyone else about this.',
+        revealNote:
+          '[Editable placeholder] Add the legendary awkward moment you still tease each other about.',
+        tag: 'Classified #05',
+      },
+      {
+        id: 'zero-sense',
+        category: 'Things That Make No Sense to Anyone Else',
+        emoji: '🤝',
+        teaser: 'Pure two-braincell brotherhood logic.',
+        revealNote:
+          '[Editable placeholder] Add a ritual, look, or habit that literally nobody outside the two of you would understand.',
+        tag: 'Classified #06',
+      },
+    ],
+  },
+
+  gallery: {
+    eyebrow: 'TEN REAL FRAMES · SEVEN REAL YEARS',
+    title: 'Our 10 Photographs',
+    subtitle:
+      'Every frame below is reserved exclusively for our 10 real photographs in public/memories/. Click any photo to open the cinematic viewer.',
+    photos: [
+      {
+        id: 1,
+        src: '/memories/memory-01.jpg',
+        filename: 'memory-01.jpg',
+        caption: 'The Beginning',
+        note: 'Add date or memory note in friendship.ts',
+        orientation: 'portrait',
+        tiltDeg: -1.4,
+      },
+      {
+        id: 2,
+        src: '/memories/memory-02.jpg',
+        filename: 'memory-02.jpg',
+        caption: 'The Early Days',
+        note: 'Add date or memory note in friendship.ts',
+        orientation: 'portrait',
+        tiltDeg: 1.1,
+      },
+      {
+        id: 3,
+        src: '/memories/memory-03.jpg',
+        filename: 'memory-03.jpg',
+        caption: 'Another Crazy Memory',
+        note: 'Add date or memory note in friendship.ts',
+        orientation: 'landscape',
+        tiltDeg: -0.9,
+      },
+      {
+        id: 4,
+        src: '/memories/memory-04.jpg',
+        filename: 'memory-04.jpg',
+        caption: 'College Days',
+        note: 'সরকারি আব্দুল জব্বার কলেজের কর্ণার',
+        orientation: 'landscape',
+        tiltDeg: 1.5,
+      },
+      {
+        id: 5,
+        src: '/memories/memory-05.jpg',
+        filename: 'memory-05.jpg',
+        caption: 'The Unforgettable Moments',
+        note: 'Add date or memory note in friendship.ts',
+        orientation: 'landscape',
+        tiltDeg: -1.1,
+      },
+      {
+        id: 6,
+        src: '/memories/memory-06.jpg',
+        filename: 'memory-06.jpg',
+        caption: 'Our Random Adventures',
+        note: 'Add date or memory note in friendship.ts',
+        orientation: 'square',
+        tiltDeg: 0.9,
+      },
+      {
+        id: 7,
+        src: '/memories/memory-07.jpg',
+        filename: 'memory-07.jpg',
+        caption: 'The Brotherhood',
+        note: 'Add date or memory note in friendship.ts',
+        orientation: 'portrait',
+        tiltDeg: -1.2,
+      },
+      {
+        id: 8,
+        src: '/memories/memory-08.jpg',
+        filename: 'memory-08.jpg',
+        caption: 'The Laughs',
+        note: 'Add date or memory note in friendship.ts',
+        orientation: 'landscape',
+        tiltDeg: 1.3,
+      },
+      {
+        id: 9,
+        src: '/memories/memory-09.jpg',
+        filename: 'memory-09.jpg',
+        caption: 'Seven Years of Memories',
+        note: 'Add date or memory note in friendship.ts',
+        orientation: 'square',
+        tiltDeg: -0.8,
+      },
+      {
+        id: 10,
+        src: '/memories/memory-10.jpg',
+        filename: 'memory-10.jpg',
+        caption: 'Until We Meet Again',
+        note: 'Add date or memory note in friendship.ts',
+        orientation: 'landscape',
+        tiltDeg: 1.0,
+      },
+    ],
+  },
+
+  australiaJourney: {
+    eyebrow: 'ACROSS OCEANS · SAME BROTHERHOOD',
+    routeOrigin: 'BANGLADESH 🇧🇩',
+    routeDestination: 'AUSTRALIA 🇦🇺',
+    bangladeshPhotoSrc: '/images/bangladesh.jpg',
+    bangladeshCaption: 'Home · Where seven years of brotherhood began',
+    australiaPhotoSrc: '/images/australia.jpg',
+    australiaCaption: 'New Horizon · Big dreams waiting ahead',
+    heading: 'A NEW COUNTRY. A NEW BEGINNING.',
+    paragraphs: [
+      'Bro, go chase your dreams.',
+      'Explore the world. Meet new people. Learn new things. Work hard. Make your family proud.',
+      'I genuinely want to see you succeed.',
+      'Australia is getting a great brother.',
+      'But don’t forget the people, places, and memories that made your journey special.',
+      'And whenever you miss home, remember that your brother Nokib is always cheering for you from Bangladesh.',
+    ],
+  },
+
+  letter: {
+    eyebrow: 'FROM NOKIB TO SAMI',
+    title: "Something I Don't Say Every Day...",
+    salutation: 'Dear Sami,',
+    paragraphs: [
+      'Seven years, bro.',
+      "It's actually crazy how quickly time passes.",
+      'When I look back, I remember all those ordinary days that somehow became extraordinary memories.',
+      'The random conversations, the laughter, the stupid jokes, the college days, and especially সরকারি আব্দুল জব্বার কলেজের কর্ণার.',
+      'Those moments may have looked ordinary at the time, but now they mean so much.',
+      "And today, you're going to Australia.",
+      "I'm genuinely happy for you. I want you to achieve everything you've dreamed of.",
+      "I hope you find happiness, success, amazing opportunities, and everything you've been working for.",
+      'But honestly, things will feel different here.',
+      'There will be moments when I remember our old days and wish we could go back for just one more conversation, one more laugh, one more ordinary day together.',
+      "But that's life, brother.",
+      'People move. Life changes. New chapters begin.',
+      "What doesn't need to change is our friendship.",
+      'Never think that distance makes you any less important.',
+      'Seven years of brotherhood cannot be measured in kilometers.',
+      'Go make your dreams come true, Sami.',
+      'Take care of yourself.',
+      "Stay the same genuine person you've always been.",
+      "And don't forget your brother back in Bangladesh.",
+      "One day, we'll meet again and laugh about all of this.",
+      "This isn't goodbye.",
+      "It's just see you later, brother.",
+    ],
+    signOffLead: 'Your brother,',
+    signOffName: 'Nokib ❤️',
+  },
+
+  finalSurprise: {
+    buttonLabel: 'ONE LAST THING, SAMI...',
+    eyebrow: 'A MESSAGE ACROSS THE SKY',
+    paragraphs: [
+      'Hey Sami,',
+      "If you're seeing this from Australia, remember something.",
+      "You didn't leave your brotherhood behind.",
+      'You just started a new chapter of it.',
+      'Thank you for seven years of friendship, laughter, memories, and everything in between.',
+      "One day, we'll sit together again at our favorite corner and laugh like nothing ever changed.",
+      'Until then, keep winning, bro.',
+      "I'm always cheering for you.",
+    ],
+    finalHeadlineLines: [
+      'THOUSANDS OF KILOMETERS APART.',
+      'ZERO DISTANCE BETWEEN BROTHERS.',
+    ],
+    brothersMark: 'NOKIB × SAMI',
+    closingMotto: 'BROTHERS. ALWAYS.',
+    heartMessageLines: [
+      'Distance changes locations, not brotherhood.',
+      'Seven years behind us. A lifetime of brotherhood ahead.',
+      'From Nokib to Sami.',
+      'BROTHERS. ALWAYS. ❤️',
+    ],
+  },
+
+  secretMessage: {
+    enabled: true,
+    eyebrow: 'BROTHERHOOD VAULT',
+    title: 'A Hidden Note Just For You',
+    subtitle:
+      'Enter our secret brotherhood word to unlock a private note. (Editable in src/data/friendship.ts)',
+    password: 'sami',
+    hint: 'Default demo passcode: "sami" — Nokib can change this in src/data/friendship.ts before sharing.',
+    revealedHeading: 'You Unlocked the Brotherhood Vault',
+    revealedMessage: [
+      '[Editable secret message] Write a private inside-joke or personal note here that only Sami will know how to unlock.',
+      'No matter what time zone you are in, call me whenever you need your brother.',
+    ],
+  },
+
+  music: {
+    customAudioSrc: '', // Optional: place a copyright-safe file at public/audio/theme.mp3 and set "/audio/theme.mp3"
+    trackTitle: 'Zero Distance (Ambient Theme)',
+    trackSubtitle: 'Original gentle synth soundscape',
+    defaultVolume: 0.35,
+  },
+};

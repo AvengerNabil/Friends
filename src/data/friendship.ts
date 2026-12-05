@@ -11,6 +11,8 @@ export interface TimelineEntry {
   specialQuote?: string;
   /** Optional photo path in public/memories/ (e.g. "/memories/college-corner.jpg") */
   optionalPhoto?: string;
+  /** Optional external Google Maps URL for the highlight place link */
+  mapUrl?: string;
 }
 
 export interface FunnyMemoryItem {
@@ -185,7 +187,7 @@ export const friendshipConfig: FriendshipConfig = {
     sectionEyebrow: 'THE CHRONICLE',
     title: 'Seven Years. One Brotherhood.',
     subtitle:
-      'Every chapter holds moments that shaped who we are. Edit the dates and personal notes anytime in src/data/friendship.ts.',
+      'Every chapter holds moments that shaped who we are. we are brother from another mother.',
     entries: [
       {
         id: 1,
@@ -194,7 +196,7 @@ export const friendshipConfig: FriendshipConfig = {
         subtitle: 'Where our story started.',
         dateLabel: 'Year 1 · Editable Date',
         description:
-          '[Editable note] Add your own memory of how you and Sami first met and started hanging out.',
+          'সেই রফিক স্যারের বাসা। হিরো হোন্ডা আর লাল শার্ট পড়া হাবাগোবা এক ছেলে.... but the rest is history✨',
       },
       {
         id: 2,
@@ -203,7 +205,7 @@ export const friendshipConfig: FriendshipConfig = {
         subtitle: 'When ordinary friendship became something special.',
         dateLabel: 'Year 2 · Editable Date',
         description:
-          '[Editable note] Write about the moment a regular friendship turned into real brotherhood.',
+          'হাবাগোবা কিন্তু সেম হিউমারের, আমারে ফ্রেন্ডশিপ না হয়ে কি পারে? রতনে তো রতন চিনবেই...  এর জন্য স্পেশাল টাইম এর প্রয়োজন হয়না',
       },
       {
         id: 3,
@@ -212,20 +214,21 @@ export const friendshipConfig: FriendshipConfig = {
         subtitle: 'Our funniest experiences.',
         dateLabel: 'Year 3 · Editable Date',
         description:
-          '[Editable note] Add your favorite wild stories, late hangouts, and unstoppable laughs here.',
+          'Crazy day? Every day was fucking crazy when we were together. I hope the universe gives us another chance to be together.',
       },
       {
         id: 4,
         chapter: 'Chapter 04',
         title: 'Our Special Place',
-        subtitle: 'সরকারি আব্দুল জব্বার কলেজের কর্ণার',
+        subtitle: 'লতিফ হোস্টেল ও হাতিরঝিল',
         dateLabel: 'Forever Spot · Editable Date',
         description:
-          '[Editable note] Add your personal description of the hours spent at সরকারি আব্দুল জব্বার কলেজের কর্ণার.',
+          'লতিফ হোস্টেল তোর ছিলো, বিছানা টেবিল সবই তোর। কিন্তু, তোর অবস্থানের অলিখিত মালিকানা আমার কাছেও ছিলো। তোর ইন্সটিটিউশনের বন্ধুবান্ধব কাছে থাকা স্বত্তেও তুই যে টাইম আমারে দিসোস তা কি ভুলে যাওয়া যায়?',
         isSpecialPlace: true,
         specialQuote:
           'Some places are not just places. They become part of our story. And this corner will always remind us of seven unforgettable years.',
         optionalPhoto: '/memories/college-corner.jpg',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Hatirjheel%2C+Dhaka%2C+Bangladesh',
       },
       {
         id: 5,
@@ -234,7 +237,7 @@ export const friendshipConfig: FriendshipConfig = {
         subtitle: 'Moments worth keeping forever.',
         dateLabel: 'Year 5 · Editable Date',
         description:
-          '[Editable note] Capture the milestones and quiet days you never want either of you to forget.',
+          'আমারে হিউজ Unforgettable মেমোরি আছে। ধরতে গেলে আমাদের সব মেমোরিই  unforgettable।  বিশেষ করে যদি একটা বলতেই হয় তাহলে বলবো ১০২° জ্বর সহ আমারে মিরপুর ১৪ থেকে উত্তরবাড্ডা নিয়ে আসা এবং নিয়ে যাওয়া। ( কারণ তো জানোসই 👀)',
       },
       {
         id: 6,
@@ -243,7 +246,7 @@ export const friendshipConfig: FriendshipConfig = {
         subtitle: 'Standing beside each other.',
         dateLabel: 'Year 6 · Editable Date',
         description:
-          '[Editable note] Reflect on the tough days and good days when you always had each other’s back.',
+          'Brotherhood শব্দটা না আসলে আমি তেমন বুঝিনা। নিজের বড় ভাই তো নাই। কিন্তু তুই বুঝাইসোস ভাই আপনা হওয়া লাগেনা। \nএইটুকু বুঝসি, আপন বড় ভাই থাকলেও তোর চেয়ে বেশি করতোনা',
       },
       {
         id: 7,
@@ -252,7 +255,7 @@ export const friendshipConfig: FriendshipConfig = {
         subtitle: "Sami's journey to Australia.",
         dateLabel: 'Year 7 · New Horizon',
         description:
-          'A flight across the ocean, a brand-new country, and big dreams ahead — with your brother cheering from home.',
+          'নতুন গন্তব্য, নতুন জীবন, নতুন পরিবেশ। তোর উপর আমার বিশ্বাস আছে তুই যেকোনো পরিবেশে মানায় দিতে পারিস, এবারো পারবি। \nপ্যারা খাইলে ডাক দিস ভাই, হয়ত সমাধান দিতে পারবোনা কিন্তু শুনতে তো পারবো।\nনতুন দিনের জন্য শুভকামনা 👍',
       },
     ],
   },

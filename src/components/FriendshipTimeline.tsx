@@ -72,7 +72,7 @@ function TimelineCard({ entry, index }: { entry: TimelineEntry; index: number })
             </blockquote>
           )}
 
-          <p className="mt-5 text-sm leading-relaxed text-slate-300 sm:text-base">
+          <p className="mt-5 break-words text-sm leading-relaxed text-slate-300 sm:text-base">
             {entry.description}
           </p>
 
@@ -83,7 +83,9 @@ function TimelineCard({ entry, index }: { entry: TimelineEntry; index: number })
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-xs text-slate-400">
             <span>Drop your own photo at public/memories/college-corner.jpg to display it here.</span>
             <a
-              href="#college-corner"
+              href={entry.mapUrl ?? '#college-corner'}
+              target={entry.mapUrl ? '_blank' : undefined}
+              rel={entry.mapUrl ? 'noopener noreferrer' : undefined}
               className="font-semibold text-amberWarm-300 transition hover:text-amber-200"
             >
               Visit Our Forever Place →
@@ -139,7 +141,7 @@ function TimelineCard({ entry, index }: { entry: TimelineEntry; index: number })
           <p className="mt-1.5 text-sm font-medium text-cyanGlow-300/90 sm:text-base">
             {entry.subtitle}
           </p>
-          <p className="mt-3.5 text-sm leading-relaxed text-slate-300/90">
+          <p className="mt-3.5 whitespace-pre-line break-words text-sm leading-relaxed text-slate-300/90">
             {entry.description}
           </p>
         </div>

@@ -126,7 +126,7 @@ export function FriendshipCounter() {
   ];
 
   return (
-    <section id="stats" className="relative py-20 sm:py-28">
+    <section id="stats" className="relative py-16 sm:py-24">
       <div className="section-container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -142,7 +142,7 @@ export function FriendshipCounter() {
         </motion.div>
 
         <div
-          className={`mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 ${
+          className={`mt-10 grid grid-cols-2 gap-3.5 sm:mt-12 sm:gap-5 ${
             stats.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4'
           }`}
         >
@@ -155,36 +155,26 @@ export function FriendshipCounter() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ delay: idx * 0.08, duration: 0.6 }}
-                className="glass-panel glass-card-hover flex flex-col items-center rounded-3xl p-6 text-center"
+                className="glass-panel glass-card-hover flex flex-col items-center rounded-3xl p-4 text-center sm:p-6"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05] sm:h-12 sm:w-12">
                   <Icon className={`h-5 w-5 ${stat.accent}`} aria-hidden="true" />
                 </div>
-                <p className={`mt-5 font-display text-4xl font-bold sm:text-5xl ${stat.accent}`}>
+                <p className={`mt-4 font-display text-3xl font-bold sm:mt-5 sm:text-5xl ${stat.accent}`}>
                   <AnimatedNumber
                     target={stat.value}
                     prefix={stat.prefix}
                     suffix={stat.suffix}
                   />
                 </p>
-                <h3 className="mt-2 font-display text-base font-semibold text-white">
+                <h3 className="mt-1.5 font-display text-sm font-semibold text-white sm:mt-2 sm:text-base">
                   {stat.label}
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-slate-400">{stat.detail}</p>
+                <p className="mt-1 text-[11px] leading-relaxed text-slate-400 sm:text-xs">{stat.detail}</p>
               </motion.div>
             );
           })}
         </div>
-
-        {exactDays === null && (
-          <p className="mt-6 text-center text-xs text-slate-500">
-            Want to display exact days of friendship too? Set{' '}
-            <code className="rounded bg-white/5 px-1.5 py-0.5 text-slate-300">
-              meta.friendshipStartDate
-            </code>{' '}
-            in <code className="rounded bg-white/5 px-1.5 py-0.5 text-slate-300">src/data/friendship.ts</code>.
-          </p>
-        )}
       </div>
     </section>
   );

@@ -1,10 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Camera,
   ChevronLeft,
   ChevronRight,
-  FolderOpen,
   Grid2X2,
   Image as ImageIcon,
   Layers,
@@ -32,14 +31,6 @@ function SmartMemoryImage({ photo, className = '', onStatusChange }: ResolvedPho
       <div
         className={`relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#0e1838] via-[#091026] to-[#131130] p-6 text-center ${className}`}
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-cyanGlow-400/15 blur-2xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-nebula-500/15 blur-2xl"
-        />
         <span className="font-display text-xs font-semibold uppercase tracking-[0.28em] text-cyanGlow-300/70">
           Frame {String(photo.id).padStart(2, '0')} / 10
         </span>
@@ -47,12 +38,6 @@ function SmartMemoryImage({ photo, className = '', onStatusChange }: ResolvedPho
           <ImageIcon className="h-6 w-6" aria-hidden="true" />
         </div>
         <p className="mt-4 font-display text-base font-semibold text-white">{photo.caption}</p>
-        <p className="mt-1.5 text-xs text-slate-400">
-          Add your real photo at{' '}
-          <code className="rounded bg-white/10 px-1.5 py-0.5 text-[11px] text-cyanGlow-300">
-            public/memories/{photo.filename}
-          </code>
-        </p>
       </div>
     );
   }
@@ -81,7 +66,7 @@ export function MemoryGallery() {
   const { gallery } = friendshipConfig;
   const [layoutMode, setLayoutMode] = useState<LayoutMode>('polaroid');
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const [showGuide, setShowGuide] = useState(false);
+  const touchStartX = useRef<number | null>(null);
 
   const openLightbox = (index: number) => setActiveIndex(index);
   const closeLightbox = useCallback(() => setActiveIndex(null), []);
@@ -125,7 +110,7 @@ export function MemoryGallery() {
   };
 
   return (
-    <section id="gallery" className="relative py-24 sm:py-32">
+    <section id="gallery" className="relative py-16 sm:py-28">
       <div className="section-container">
         {/* Section Header */}
         <motion.div
@@ -146,8 +131,8 @@ export function MemoryGallery() {
             {gallery.subtitle}
           </p>
 
-          {/* Controls: Layout switch + Photo setup guide */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          {/* Layout Toggle */}
+          <div className="mt-7 flex items-center justify-center">
             <div
               role="group"
               aria-label="Gallery layout"
@@ -178,78 +163,23 @@ export function MemoryGallery() {
                 Masonry View
               </button>
             </div>
-
-            <button
-              type="button"
-              onClick={() => setShowGuide((prev) => !prev)}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-slate-300 transition hover:border-cyanGlow-400/40 hover:text-cyanGlow-300"
-            >
-              <FolderOpen className="h-3.5 w-3.5" aria-hidden="true" />
-              {showGuide ? 'Hide Photo Guide' : 'Where to Put 10 Photos'}
-            </button>
           </div>
-
-          {/* Collapsible Setup Instructions for Nokib */}
-          <AnimatePresence>
-            {showGuide && (
-              <motion.div
-                initial={{ opacity: 0, height: 0, marginTop: 0 }}
-                animate={{ opacity: 1, height: 'auto', marginTop: 20 }}
-                exit={{ opacity: 0, height: 0, marginTop: 0 }}
-                className="w-full max-w-3xl overflow-hidden text-left"
-              >
-                <div className="glass-panel rounded-3xl p-6 text-sm text-slate-300">
-                  <h3 className="font-display text-base font-bold text-cyanGlow-300">
-                    Quick Guide: Adding Your 10 Real Photographs
-                  </h3>
-                  <ol className="mt-3 list-decimal space-y-2 pl-5 text-xs leading-relaxed sm:text-sm">
-                    <li>
-                      Open the folder{' '}
-                      <code className="rounded bg-white/10 px-1.5 py-0.5 text-cyanGlow-300">
-                        public/memories/
-                      </code>{' '}
-                      in your project.
-                    </li>
-                    <li>
-                      Place your 10 photographs there and rename them{' '}
-                      <code className="rounded bg-white/10 px-1.5 py-0.5 text-cyanGlow-300">
-                        memory-01.jpg
-                      </code>{' '}
-                      through{' '}
-                      <code className="rounded bg-white/10 px-1.5 py-0.5 text-cyanGlow-300">
-                        memory-10.jpg
-                      </code>{' '}
-                      (extensions <code className="text-slate-200">.png</code>,{' '}
-                      <code className="text-slate-200">.jpeg</code>, and{' '}
-                      <code className="text-slate-200">.webp</code> also work automatically).
-                    </li>
-                    <li>
-                      Customize captions or notes anytime in{' '}
-                      <code className="rounded bg-white/10 px-1.5 py-0.5 text-cyanGlow-300">
-                        src/data/friendship.ts
-                      </code>
-                      .
-                    </li>
-                  </ol>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
         </motion.div>
 
-        {/* 10-Photo Layout */}
+        {/* 10-Photo Layout — Clean straight frames on narrow Android screens, subtle tilt on sm+ */}
         {layoutMode === 'polaroid' ? (
-          <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:mt-14 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
             {gallery.photos.map((photo, index) => (
               <motion.figure
                 key={photo.id}
-                initial={{ opacity: 0, y: 28 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ delay: (index % 3) * 0.08, duration: 0.6 }}
-                whileHover={{ y: -8, rotate: 0 }}
-                style={{ rotate: `${photo.tiltDeg}deg` }}
-                className={`group polaroid-frame glass-card-hover relative overflow-hidden rounded-3xl p-3.5 pb-6 ${
+                transition={{ delay: (index % 3) * 0.06, duration: 0.55 }}
+                whileHover={{ y: -6 }}
+                className={`group polaroid-frame glass-card-hover relative overflow-hidden rounded-3xl p-3 pb-5 sm:p-3.5 sm:pb-6 ${
+                  index % 2 === 0 ? 'sm:-rotate-1' : 'sm:rotate-1'
+                } sm:hover:rotate-0 ${
                   index === 9 ? 'sm:col-span-2 lg:col-span-1 lg:col-start-2' : ''
                 }`}
               >
@@ -263,14 +193,14 @@ export function MemoryGallery() {
                     className={`relative w-full overflow-hidden rounded-2xl bg-midnight-950 ${getAspectClass(photo, 'polaroid')}`}
                   >
                     <SmartMemoryImage photo={photo} />
-                    <div className="pointer-events-none absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-midnight-950/70 text-white opacity-0 backdrop-blur-md transition duration-300 group-hover:opacity-100">
-                      <Maximize2 className="h-4 w-4" aria-hidden="true" />
+                    <div className="pointer-events-none absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-midnight-950/70 text-white opacity-90 backdrop-blur-md transition duration-300 sm:h-9 sm:w-9 sm:opacity-0 sm:group-hover:opacity-100">
+                      <Maximize2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                     </div>
                   </div>
 
-                  <figcaption className="mt-4 flex items-start justify-between gap-3 px-1">
-                    <div>
-                      <p className="font-handwriting text-2xl font-semibold tracking-wide text-slate-100">
+                  <figcaption className="mt-3.5 flex items-start justify-between gap-3 px-1 sm:mt-4">
+                    <div className="min-w-0">
+                      <p className="break-words font-handwriting text-xl font-semibold tracking-wide text-slate-100 sm:text-2xl">
                         {photo.caption}
                       </p>
                       {photo.note.trim() && (
@@ -286,7 +216,7 @@ export function MemoryGallery() {
             ))}
           </div>
         ) : (
-          <div className="mt-14 columns-1 gap-6 space-y-6 sm:columns-2 lg:columns-3">
+          <div className="mt-10 columns-1 gap-5 space-y-5 sm:mt-14 sm:columns-2 sm:gap-6 sm:space-y-6 lg:columns-3">
             {gallery.photos.map((photo, index) => (
               <motion.figure
                 key={photo.id}
@@ -306,13 +236,13 @@ export function MemoryGallery() {
                     className={`relative w-full overflow-hidden bg-midnight-950 ${getAspectClass(photo, 'masonry')}`}
                   >
                     <SmartMemoryImage photo={photo} />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight-950/90 via-midnight-950/10 to-transparent opacity-80 transition group-hover:opacity-95" />
-                    <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2">
-                      <div>
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight-950/90 via-midnight-950/15 to-transparent opacity-85 transition group-hover:opacity-95" />
+                    <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between gap-2 sm:bottom-4 sm:left-4 sm:right-4">
+                      <div className="min-w-0">
                         <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-cyanGlow-300">
                           Memory {String(photo.id).padStart(2, '0')}
                         </span>
-                        <p className="mt-0.5 font-display text-lg font-bold text-white">
+                        <p className="mt-0.5 break-words font-display text-base font-bold text-white sm:text-lg">
                           {photo.caption}
                         </p>
                       </div>
@@ -328,7 +258,7 @@ export function MemoryGallery() {
         )}
       </div>
 
-      {/* Fullscreen Cinema Lightbox */}
+      {/* Fullscreen Touch-Swipeable Cinema Lightbox */}
       <AnimatePresence>
         {activePhoto && activeIndex !== null && (
           <motion.div
@@ -339,42 +269,54 @@ export function MemoryGallery() {
             role="dialog"
             aria-modal="true"
             aria-label={`Photo ${activePhoto.id}: ${activePhoto.caption}`}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-midnight-950/95 p-4 backdrop-blur-xl sm:p-8"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-midnight-950/95 p-3 backdrop-blur-xl sm:p-8"
             onClick={closeLightbox}
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 16 }}
+              initial={{ opacity: 0, scale: 0.95, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: 16 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, scale: 0.95, y: 14 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-midnight-900/95 shadow-2xl"
+              className="relative flex max-h-[92svh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-midnight-900/95 shadow-2xl"
             >
               {/* Top Bar */}
-              <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
-                <span className="font-display text-xs font-semibold uppercase tracking-[0.26em] text-cyanGlow-300">
+              <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 sm:px-5 sm:py-3.5">
+                <span className="font-display text-xs font-semibold uppercase tracking-[0.24em] text-cyanGlow-300">
                   Photo {String(activeIndex + 1).padStart(2, '0')} / {gallery.photos.length}
                 </span>
                 <button
                   type="button"
                   onClick={closeLightbox}
                   aria-label="Close lightbox"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-200 transition hover:bg-white/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-400"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-200 transition hover:bg-white/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-400"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              {/* Image Stage */}
-              <div className="relative flex min-h-[300px] flex-1 items-center justify-center overflow-hidden bg-black/50 sm:min-h-[460px]">
+              {/* Swipeable Image Stage */}
+              <div
+                onTouchStart={(e) => {
+                  touchStartX.current = e.touches[0]?.clientX ?? null;
+                }}
+                onTouchEnd={(e) => {
+                  if (touchStartX.current === null) return;
+                  const delta = (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
+                  touchStartX.current = null;
+                  if (delta > 45) showPrev();
+                  if (delta < -45) showNext();
+                }}
+                className="relative flex min-h-[260px] flex-1 items-center justify-center overflow-hidden bg-black/55 sm:min-h-[460px]"
+              >
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activePhoto.id}
-                    initial={{ opacity: 0, x: 20 }}
+                    initial={{ opacity: 0, x: 18 }}
                     animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -20 }}
-                    transition={{ duration: 0.25 }}
-                    className="flex h-[58vh] w-full items-center justify-center"
+                    exit={{ opacity: 0, x: -18 }}
+                    transition={{ duration: 0.22 }}
+                    className="flex h-[56svh] w-full items-center justify-center sm:h-[60svh]"
                   >
                     <SmartMemoryImage photo={activePhoto} className="!object-contain" />
                   </motion.div>
@@ -385,7 +327,7 @@ export function MemoryGallery() {
                   type="button"
                   onClick={showPrev}
                   aria-label="Previous photograph"
-                  className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-midnight-950/75 text-white backdrop-blur-md transition hover:border-cyanGlow-400/50 hover:bg-midnight-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-400 sm:left-5"
+                  className="absolute left-2.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-midnight-950/80 text-white backdrop-blur-md transition hover:border-cyanGlow-400/50 hover:bg-midnight-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-400 sm:left-5"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -393,16 +335,16 @@ export function MemoryGallery() {
                   type="button"
                   onClick={showNext}
                   aria-label="Next photograph"
-                  className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-midnight-950/75 text-white backdrop-blur-md transition hover:border-cyanGlow-400/50 hover:bg-midnight-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-400 sm:right-5"
+                  className="absolute right-2.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-midnight-950/80 text-white backdrop-blur-md transition hover:border-cyanGlow-400/50 hover:bg-midnight-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-400 sm:right-5"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>
               </div>
 
               {/* Caption Footer */}
-              <div className="flex flex-col gap-1 border-t border-white/10 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-1 border-t border-white/10 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-4">
                 <div>
-                  <h3 className="font-display text-lg font-bold text-white sm:text-xl">
+                  <h3 className="font-display text-base font-bold text-white sm:text-xl">
                     {activePhoto.caption}
                   </h3>
                   {activePhoto.note.trim() && (
@@ -411,7 +353,10 @@ export function MemoryGallery() {
                     </p>
                   )}
                 </div>
-                <span className="text-xs text-slate-500">Use ← / → keys or ESC</span>
+                <span className="text-[11px] text-slate-500">
+                  <span className="sm:hidden">Swipe left / right or tap arrows</span>
+                  <span className="hidden sm:inline">Use ← / → keys or ESC</span>
+                </span>
               </div>
             </motion.div>
           </motion.div>

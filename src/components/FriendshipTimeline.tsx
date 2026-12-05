@@ -47,7 +47,7 @@ function TimelineCard({ entry, index }: { entry: TimelineEntry; index: number })
           aria-hidden="true"
           className="pointer-events-none absolute -inset-1 rounded-3xl bg-gradient-to-r from-amberWarm-400/25 via-cyanGlow-400/25 to-nebula-500/25 blur-xl"
         />
-        <div className="relative overflow-hidden rounded-3xl border border-amberWarm-300/35 bg-gradient-to-br from-[#121c42]/95 via-[#0b1330]/95 to-[#161538]/95 p-6 shadow-glass backdrop-blur-xl sm:p-9">
+        <div className="relative overflow-hidden rounded-3xl border border-amberWarm-300/35 bg-gradient-to-br from-[#121c42]/95 via-[#0b1330]/95 to-[#161538]/95 p-5 shadow-glass backdrop-blur-xl sm:p-9">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-amberWarm-300/35 bg-amberWarm-300/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-amberWarm-300">
               <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
@@ -81,12 +81,12 @@ function TimelineCard({ entry, index }: { entry: TimelineEntry; index: number })
           )}
 
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-xs text-slate-400">
-            <span>Drop your own photo at public/memories/college-corner.jpg to display it here.</span>
+            <span>Dhaka · Always in our story</span>
             <a
               href={entry.mapUrl ?? '#college-corner'}
               target={entry.mapUrl ? '_blank' : undefined}
               rel={entry.mapUrl ? 'noopener noreferrer' : undefined}
-              className="font-semibold text-amberWarm-300 transition hover:text-amber-200"
+              className="inline-flex items-center gap-1 rounded-full border border-amberWarm-300/30 bg-amberWarm-300/10 px-3.5 py-1.5 font-semibold text-amberWarm-300 transition hover:bg-amberWarm-300/20 hover:text-amber-200"
             >
               Visit Our Forever Place →
             </a>
@@ -112,11 +112,11 @@ function TimelineCard({ entry, index }: { entry: TimelineEntry; index: number })
         whileInView={{ opacity: 1, x: 0, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className={`pl-10 md:pl-0 ${
+        className={`pl-8 sm:pl-10 md:pl-0 ${
           isLeft ? 'md:col-start-1 md:pr-8 md:text-right' : 'md:col-start-2 md:pl-8 md:text-left'
         }`}
       >
-        <div className="glass-panel glass-card-hover rounded-3xl p-6 sm:p-7">
+        <div className="glass-panel glass-card-hover rounded-3xl p-5 sm:p-7">
           <div
             className={`flex flex-wrap items-center gap-2.5 ${
               isLeft ? 'md:justify-end' : 'md:justify-start'
@@ -160,7 +160,7 @@ export function FriendshipTimeline() {
   const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <section id="timeline" className="relative py-24 sm:py-32">
+    <section id="timeline" className="relative py-16 sm:py-28">
       <div className="section-container">
         <motion.div
           initial={{ opacity: 0, y: 24 }}

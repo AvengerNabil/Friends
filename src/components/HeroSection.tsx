@@ -19,7 +19,7 @@ export function HeroSection({ onStartJourney }: HeroSectionProps) {
   return (
     <section
       id="hero"
-      className="hero-cinema-root relative flex min-h-[100svh] w-full flex-col items-center justify-between overflow-hidden px-5 pb-28 pt-7 sm:px-8 sm:pb-24 sm:pt-10"
+      className="hero-cinema-root relative flex min-h-[100svh] w-full flex-col items-center justify-between overflow-hidden px-4 pb-24 pt-6 sm:px-8 sm:pb-24 sm:pt-10"
     >
       {/* Subtle cosmic atmosphere & bottom-left planet horizon */}
       <div aria-hidden="true" className="hero-cinema-sky-glow pointer-events-none absolute inset-0" />
@@ -64,29 +64,29 @@ export function HeroSection({ onStartJourney }: HeroSectionProps) {
         </div>
 
         {/* Editorial Text Hierarchy */}
-        <div className="mt-7 text-left sm:mt-9">
-          <h1 className="font-display text-[2.45rem] font-bold leading-[1.05] tracking-[-0.02em] text-white sm:text-6xl">
+        <div className="mt-6 text-left sm:mt-9">
+          <h1 className="font-display text-[2.15rem] font-bold leading-[1.06] tracking-[-0.02em] text-white min-[380px]:text-[2.45rem] sm:text-6xl">
             <span className="text-slate-100">{greetingPrefix}</span>
             {hasBroHighlight && <span className="hero-cinema-bro-accent">BRO!</span>}
           </h1>
 
-          <p className="mt-4 max-w-[460px] font-display text-[1.4rem] font-medium leading-[1.3] text-white/95 sm:mt-5 sm:text-[1.85rem]">
+          <p className="mt-3.5 max-w-[460px] font-display text-[1.28rem] font-medium leading-[1.32] text-white/95 min-[380px]:text-[1.4rem] sm:mt-5 sm:text-[1.85rem]">
             {hero.openingLead}
           </p>
 
           {/* Signature Gradient Divider Line */}
           <div
             aria-hidden="true"
-            className="mt-5 h-[2.5px] w-14 rounded-full bg-gradient-to-r from-cyanGlow-400 via-royal-500 to-nebula-500 sm:mt-6 sm:w-16"
+            className="mt-4 h-[2.5px] w-14 rounded-full bg-gradient-to-r from-cyanGlow-400 via-royal-500 to-nebula-500 sm:mt-6 sm:w-16"
           />
 
-          <p className="mt-4 max-w-[440px] text-[0.95rem] leading-relaxed text-slate-300/90 sm:mt-5 sm:text-base">
+          <p className="mt-3.5 max-w-[440px] text-[0.9rem] leading-relaxed text-slate-300/90 min-[380px]:text-[0.95rem] sm:mt-5 sm:text-base">
             {hero.supportingText}
           </p>
         </div>
 
         {/* Cleanly Blended Original Portrait — True Zero-Edge Feathering Across All 4 Sides */}
-        <div className="-mx-5 -mt-6 sm:-mx-8 sm:-mt-8">
+        <div className="-mx-4 -mt-4 sm:-mx-8 sm:-mt-8">
           <div className="hero-cinema-portrait-mask-x">
             <div className="hero-cinema-portrait-stage">
               <img
@@ -103,18 +103,18 @@ export function HeroSection({ onStartJourney }: HeroSectionProps) {
         </div>
 
         {/* Primary CTA + Signature */}
-        <div className="relative z-20 -mt-12 flex flex-col items-start sm:-mt-16">
+        <div className="relative z-20 -mt-10 flex flex-col items-start sm:-mt-16">
           <button
             type="button"
             onClick={onStartJourney}
-            className="hero-cinema-cta-primary group relative inline-flex w-full max-w-[390px] items-center justify-center gap-2.5 overflow-hidden rounded-full px-7 py-4 font-display text-xs font-bold uppercase tracking-[0.2em] text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-300 focus-visible:ring-offset-2 focus-visible:ring-offset-midnight-950 sm:w-auto sm:px-9 sm:py-4 sm:text-sm"
+            className="hero-cinema-cta-primary group relative inline-flex min-h-[52px] w-full max-w-[390px] items-center justify-center gap-2.5 overflow-hidden rounded-full px-6 py-3.5 font-display text-xs font-bold uppercase tracking-[0.18em] text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-300 focus-visible:ring-offset-2 focus-visible:ring-offset-midnight-950 sm:w-auto sm:px-9 sm:py-4 sm:text-sm sm:tracking-[0.2em]"
           >
             <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
             <span className="relative">{hero.ctaLabel}</span>
             <ChevronRight className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
           </button>
 
-          <p className="mt-5 pl-1 text-[11px] font-medium uppercase tracking-[0.26em] text-slate-400/85 sm:text-xs">
+          <p className="mt-4 pl-1 text-[10.5px] font-medium uppercase tracking-[0.24em] text-slate-400/85 sm:mt-5 sm:text-xs sm:tracking-[0.26em]">
             {hero.signature}
           </p>
         </div>

@@ -27,7 +27,7 @@ function FunnyCard({
         type="button"
         onClick={onToggle}
         aria-expanded={revealed}
-        className={`glass-panel glass-card-hover group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-3xl p-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-400 ${
+        className={`glass-panel glass-card-hover group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-3xl p-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-400 sm:p-6 ${
           revealed ? 'border-cyanGlow-400/45 shadow-cyanGlow' : ''
         }`}
       >
@@ -129,7 +129,7 @@ export function FunnyMemories() {
   };
 
   return (
-    <section id="funny-memories" className="relative py-24 sm:py-32">
+    <section id="funny-memories" className="relative py-16 sm:py-28">
       <div className="section-container">
         <motion.div
           initial={{ opacity: 0, y: 24 }}

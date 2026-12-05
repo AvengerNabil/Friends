@@ -6,7 +6,7 @@ export function AustraliaJourney() {
   const { australiaJourney } = friendshipConfig;
 
   return (
-    <section id="australia" className="relative overflow-hidden py-24 sm:py-32">
+    <section id="australia" className="relative overflow-hidden py-16 sm:py-28">
       {/* Deep horizon glow */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/4 top-1/3 h-80 w-80 rounded-full bg-royal-600/20 blur-[130px]" />
@@ -27,8 +27,8 @@ export function AustraliaJourney() {
             {australiaJourney.eyebrow}
           </span>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 font-display text-2xl font-bold tracking-wider text-white sm:gap-5 sm:text-4xl">
-            <span className="rounded-2xl border border-emerald-400/25 bg-emerald-500/10 px-4 py-2 text-emerald-200">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 font-display text-lg font-bold tracking-wider text-white sm:gap-5 sm:text-4xl">
+            <span className="rounded-2xl border border-emerald-400/25 bg-emerald-500/10 px-3.5 py-2 text-emerald-200 sm:px-4">
               {australiaJourney.routeOrigin}
             </span>
             <motion.span
@@ -39,7 +39,7 @@ export function AustraliaJourney() {
             >
               →
             </motion.span>
-            <span className="rounded-2xl border border-cyanGlow-400/35 bg-cyanGlow-400/10 px-4 py-2 text-cyanGlow-200 shadow-cyanGlow">
+            <span className="rounded-2xl border border-cyanGlow-400/35 bg-cyanGlow-400/10 px-3.5 py-2 text-cyanGlow-200 shadow-cyanGlow sm:px-4">
               {australiaJourney.routeDestination}
             </span>
           </div>
@@ -140,7 +140,7 @@ export function AustraliaJourney() {
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             className="relative flex items-center justify-center lg:col-span-6"
           >
-            <div className="relative aspect-square w-full max-w-[430px]">
+            <div className="relative aspect-square w-full max-w-[320px] sm:max-w-[430px]">
               {/* Outer atmospheric halo */}
               <div
                 aria-hidden="true"
@@ -311,7 +311,7 @@ export function AustraliaJourney() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="glass-panel rounded-[2rem] p-7 sm:p-10 lg:col-span-6"
+            className="glass-panel rounded-[1.75rem] p-5 sm:rounded-[2rem] sm:p-10 lg:col-span-6"
           >
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-cyanGlow-300">
               <Compass className="h-4 w-4" aria-hidden="true" />

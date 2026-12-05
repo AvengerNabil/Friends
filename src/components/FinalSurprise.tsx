@@ -63,14 +63,14 @@ export function FinalSurprise({ onOpenLastWish }: FinalSurpriseProps) {
   }, [isOpen]);
 
   return (
-    <section id="final-surprise" className="relative py-24 sm:py-32">
+    <section id="final-surprise" className="relative py-16 sm:py-28">
       <div className="section-container text-center">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 0.75 }}
-          className="glass-panel relative mx-auto max-w-3xl overflow-hidden rounded-[2.2rem] px-7 py-14 sm:px-14 sm:py-20"
+          className="glass-panel relative mx-auto max-w-3xl overflow-hidden rounded-[1.85rem] px-5 py-12 sm:rounded-[2.2rem] sm:px-14 sm:py-20"
         >
           <div
             aria-hidden="true"
@@ -289,12 +289,12 @@ export function FinalSurprise({ onOpenLastWish }: FinalSurpriseProps) {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ delay: 2.0, duration: 0.7 }}
-                      className="mt-10 flex flex-wrap items-center justify-center gap-3"
+                      className="mt-9 flex w-full max-w-md flex-col items-stretch justify-center gap-3 sm:mt-10 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center"
                     >
                       <button
                         type="button"
                         onClick={() => setPhase('message')}
-                        className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-slate-300 transition hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-400"
+                        className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-slate-300 transition hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-400"
                       >
                         <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                         Replay Message
@@ -302,7 +302,7 @@ export function FinalSurprise({ onOpenLastWish }: FinalSurpriseProps) {
                       <button
                         type="button"
                         onClick={() => setIsOpen(false)}
-                        className="rounded-full border border-cyanGlow-400/40 bg-cyanGlow-400/10 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-cyanGlow-300 transition hover:bg-cyanGlow-400/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-400"
+                        className="min-h-[46px] rounded-full border border-cyanGlow-400/40 bg-cyanGlow-400/10 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-cyanGlow-300 transition hover:bg-cyanGlow-400/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-400"
                       >
                         Back to Our Journey
                       </button>
@@ -312,7 +312,7 @@ export function FinalSurprise({ onOpenLastWish }: FinalSurpriseProps) {
                           setIsOpen(false);
                           onOpenLastWish();
                         }}
-                        className="inline-flex items-center gap-2 rounded-full border border-nebula-400/50 bg-gradient-to-r from-royal-600/35 via-nebula-600/35 to-cyanGlow-500/30 px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white shadow-[0_0_24px_-6px_rgba(139,92,246,0.55)] backdrop-blur-md transition hover:scale-[1.03] hover:border-cyanGlow-300/70 hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-300"
+                        className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-nebula-400/50 bg-gradient-to-r from-royal-600/35 via-nebula-600/35 to-cyanGlow-500/30 px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white shadow-[0_0_24px_-6px_rgba(139,92,246,0.55)] backdrop-blur-md transition hover:scale-[1.03] hover:border-cyanGlow-300/70 hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-300"
                       >
                         <Sparkles className="h-3.5 w-3.5 text-cyanGlow-300" aria-hidden="true" />
                         The last wish

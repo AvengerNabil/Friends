@@ -194,7 +194,7 @@ export const friendshipConfig: FriendshipConfig = {
         chapter: 'Chapter 01',
         title: 'The Beginning',
         subtitle: 'Where our story started.',
-        dateLabel: 'Year 1 · Editable Date',
+        dateLabel: 'Year 1',
         description:
           'সেই রফিক স্যারের বাসা। হিরো হোন্ডা আর লাল শার্ট পড়া হাবাগোবা এক ছেলে.... but the rest is history✨',
       },
@@ -203,7 +203,7 @@ export const friendshipConfig: FriendshipConfig = {
         chapter: 'Chapter 02',
         title: 'Becoming Brothers',
         subtitle: 'When ordinary friendship became something special.',
-        dateLabel: 'Year 2 · Editable Date',
+        dateLabel: 'Year 2',
         description:
           'হাবাগোবা কিন্তু সেম হিউমারের, আমারে ফ্রেন্ডশিপ না হয়ে কি পারে? রতনে তো রতন চিনবেই...  এর জন্য স্পেশাল টাইম এর প্রয়োজন হয়না',
       },
@@ -212,7 +212,7 @@ export const friendshipConfig: FriendshipConfig = {
         chapter: 'Chapter 03',
         title: 'The Crazy Days',
         subtitle: 'Our funniest experiences.',
-        dateLabel: 'Year 3 · Editable Date',
+        dateLabel: 'Year 3',
         description:
           'Crazy day? Every day was fucking crazy when we were together. I hope the universe gives us another chance to be together.',
       },
@@ -221,13 +221,12 @@ export const friendshipConfig: FriendshipConfig = {
         chapter: 'Chapter 04',
         title: 'Our Special Place',
         subtitle: 'লতিফ হোস্টেল ও হাতিরঝিল',
-        dateLabel: 'Forever Spot · Editable Date',
+        dateLabel: 'Forever Spot',
         description:
           'লতিফ হোস্টেল তোর ছিলো, বিছানা টেবিল সবই তোর। কিন্তু, তোর অবস্থানের অলিখিত মালিকানা আমার কাছেও ছিলো। তোর ইন্সটিটিউশনের বন্ধুবান্ধব কাছে থাকা স্বত্তেও তুই যে টাইম আমারে দিসোস তা কি ভুলে যাওয়া যায়?',
         isSpecialPlace: true,
         specialQuote:
           'Some places are not just places. They become part of our story. And this corner will always remind us of seven unforgettable years.',
-        optionalPhoto: '/memories/college-corner.jpg',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=Hatirjheel%2C+Dhaka%2C+Bangladesh',
       },
       {
@@ -235,7 +234,7 @@ export const friendshipConfig: FriendshipConfig = {
         chapter: 'Chapter 05',
         title: 'The Unforgettable Memories',
         subtitle: 'Moments worth keeping forever.',
-        dateLabel: 'Year 5 · Editable Date',
+        dateLabel: 'Year 5',
         description:
           'আমারে হিউজ Unforgettable মেমোরি আছে। ধরতে গেলে আমাদের সব মেমোরিই  unforgettable।  বিশেষ করে যদি একটা বলতেই হয় তাহলে বলবো ১০২° জ্বর সহ আমারে মিরপুর ১৪ থেকে উত্তরবাড্ডা নিয়ে আসা এবং নিয়ে যাওয়া। ( কারণ তো জানোসই 👀)',
       },
@@ -244,7 +243,7 @@ export const friendshipConfig: FriendshipConfig = {
         chapter: 'Chapter 06',
         title: 'Brotherhood',
         subtitle: 'Standing beside each other.',
-        dateLabel: 'Year 6 · Editable Date',
+        dateLabel: 'Year 6',
         description:
           'Brotherhood শব্দটা না আসলে আমি তেমন বুঝিনা। নিজের বড় ভাই তো নাই। কিন্তু তুই বুঝাইসোস ভাই আপনা হওয়া লাগেনা। \nএইটুকু বুঝসি, আপন বড় ভাই থাকলেও তোর চেয়ে বেশি করতোনা',
       },
@@ -276,8 +275,7 @@ export const friendshipConfig: FriendshipConfig = {
   funnyMemories: {
     eyebrow: 'TWO IDIOTS. ONE BROTHERHOOD.',
     title: 'Things Only We Understand 😂',
-    subtitle:
-      'Tap any card to flip open a brotherhood vault slot. Replace the placeholders in src/data/friendship.ts with your real inside stories.',
+    subtitle: 'Tap any card to unlock a brotherhood memory only we understand.',
     items: [
       {
         id: 'inside-jokes',
@@ -340,7 +338,7 @@ export const friendshipConfig: FriendshipConfig = {
     eyebrow: 'TEN REAL FRAMES · SEVEN REAL YEARS',
     title: 'Our 10 Photographs',
     subtitle:
-      'Every frame below is reserved exclusively for our 10 real photographs in public/memories/. Click any photo to open the cinematic viewer.',
+      'Ten real frames from seven unforgettable years. Tap any photo to open it fullscreen.',
     photos: [
       {
         id: 1,
@@ -521,14 +519,13 @@ export const friendshipConfig: FriendshipConfig = {
     enabled: true,
     eyebrow: 'BROTHERHOOD VAULT',
     title: 'A Hidden Note Just For You',
-    subtitle:
-      'Enter our secret brotherhood word to unlock a private note. (Editable in src/data/friendship.ts)',
+    subtitle: 'Enter our secret brotherhood word to unlock a private note.',
     password: 'sami',
-    hint: 'Default demo passcode: "sami" — Nokib can change this in src/data/friendship.ts before sharing.',
+    hint: 'Hint: The name of the brother this tribute is made for.',
     revealedHeading: 'You Unlocked the Brotherhood Vault',
     revealedMessage: [
-      '[Editable secret message] Write a private inside-joke or personal note here that only Sami will know how to unlock.',
-      'No matter what time zone you are in, call me whenever you need your brother.',
+      'No matter how many time zones sit between Bangladesh and Australia, you always have a brother waiting on the other side of the call.',
+      'Whenever life feels heavy—or whenever you just want to laugh like the old days—ring me up. Always here for you, bro.',
     ],
   },
 

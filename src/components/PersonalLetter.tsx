@@ -20,7 +20,7 @@ export function PersonalLetter() {
   const { letter, meta } = friendshipConfig;
 
   return (
-    <section id="letter" className="relative py-24 sm:py-32">
+    <section id="letter" className="relative py-16 sm:py-28">
       {/* Subtle focused spotlight */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute left-1/2 top-1/2 h-[38rem] w-[38rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-royal-600/[0.11] blur-[150px]" />
@@ -49,7 +49,7 @@ export function PersonalLetter() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mt-12 overflow-hidden rounded-[2rem] border border-blue-200/15 bg-gradient-to-b from-[#0d1633]/95 via-[#091026]/98 to-[#060b1c]/98 p-7 shadow-[0_32px_90px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:p-12 md:p-16"
+          className="relative mt-10 overflow-hidden rounded-[1.75rem] border border-blue-200/15 bg-gradient-to-b from-[#0d1633]/95 via-[#091026]/98 to-[#060b1c]/98 p-5 shadow-[0_32px_90px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:mt-12 sm:rounded-[2rem] sm:p-12 md:p-16"
         >
           {/* Decorative corner rules */}
           <div
@@ -70,7 +70,7 @@ export function PersonalLetter() {
           </div>
 
           {/* Letter Body with staggered gentle reveal */}
-          <div className="relative mt-8 space-y-5 font-serif text-xl leading-[1.75] text-slate-100/95 sm:text-2xl sm:leading-[1.8]">
+          <div className="relative mt-7 space-y-4 font-serif text-[1.14rem] leading-[1.75] text-slate-100/95 sm:mt-8 sm:space-y-5 sm:text-2xl sm:leading-[1.8]">
             {letter.paragraphs.map((paragraph, idx) => {
               const isShortPunch = paragraph.length < 36;
               const isBengaliParagraph = /[\u0980-\u09FF]/.test(paragraph) && !paragraph.includes(meta.specialPlaceBengali);

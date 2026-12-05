@@ -35,17 +35,17 @@ export function MusicPlayer() {
   return (
     <aside
       aria-label="Background music player"
-      className="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6"
+      className="fixed bottom-3 right-3 z-40 max-w-[calc(100vw-1.5rem)] pb-[env(safe-area-inset-bottom)] sm:bottom-6 sm:right-6"
     >
       <motion.div
         layout
-        className="glass-panel flex items-center gap-3 rounded-full px-3.5 py-2.5 shadow-2xl"
+        className="glass-panel flex items-center gap-2.5 rounded-full px-3 py-2 shadow-2xl sm:gap-3 sm:px-3.5 sm:py-2.5"
       >
         <button
           type="button"
           onClick={togglePlayback}
           aria-label={isPlaying ? 'Pause background music' : 'Play background music'}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-royal-600 to-cyanGlow-500 text-white shadow-royalGlow transition hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-300"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-royal-600 to-cyanGlow-500 text-white shadow-royalGlow transition hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-300 sm:h-10 sm:w-10"
         >
           {isPlaying ? (
             <Pause className="h-4 w-4" aria-hidden="true" />
@@ -57,12 +57,12 @@ export function MusicPlayer() {
         <button
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
-          className="flex flex-col text-left focus:outline-none"
+          className="flex min-w-0 flex-col text-left focus:outline-none"
           aria-expanded={expanded}
         >
-          <span className="flex items-center gap-1.5 font-display text-xs font-semibold text-white">
-            <Music2 className="h-3.5 w-3.5 text-cyanGlow-300" aria-hidden="true" />
-            <span className="max-w-[140px] truncate">{music.trackTitle}</span>
+          <span className="flex items-center gap-1.5 font-display text-[11px] font-semibold text-white sm:text-xs">
+            <Music2 className="h-3.5 w-3.5 shrink-0 text-cyanGlow-300" aria-hidden="true" />
+            <span className="max-w-[135px] truncate sm:max-w-[165px]">{music.trackTitle}</span>
           </span>
           <span className="text-[10px] text-slate-400">
             {isPlaying ? 'Playing gently · Tap for volume' : 'Paused · Optional sound'}

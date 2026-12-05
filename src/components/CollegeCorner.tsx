@@ -38,7 +38,7 @@ export function CollegeCorner() {
       : null;
 
   return (
-    <section id="college-corner" className="relative overflow-hidden py-24 sm:py-32">
+    <section id="college-corner" className="relative overflow-hidden py-16 sm:py-28">
       {/* Nostalgic warm twilight ambient backdrop */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/2 top-1/2 h-[32rem] w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-amberWarm-400/[0.08] blur-[140px]" />
@@ -51,7 +51,7 @@ export function CollegeCorner() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden rounded-[2rem] border border-amberWarm-300/25 bg-gradient-to-b from-[#0f1738]/92 via-[#090f26]/95 to-[#060918]/98 p-7 shadow-glass backdrop-blur-xl sm:p-12 lg:p-16"
+          className="relative overflow-hidden rounded-[1.75rem] border border-amberWarm-300/25 bg-gradient-to-b from-[#0f1738]/92 via-[#090f26]/95 to-[#060918]/98 p-5 shadow-glass backdrop-blur-xl sm:rounded-[2rem] sm:p-12 lg:p-16"
         >
           {/* Warm nostalgic bokeh light orbs inside the card */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -138,43 +138,45 @@ export function CollegeCorner() {
                   )}
                 </div>
 
-                {/* Caption & optional local upload preview control */}
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1">
+                {/* Caption footer (upload button only shown if no configured photo exists) */}
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1.5">
                   <span className="font-bengali text-xs font-medium text-amber-100/90">
                     {collegeCorner.photoCaption}
                   </span>
-                  <div className="flex items-center gap-2">
-                    <input
-                      ref={fileInputRef}
-                      type="file"
-                      accept="image/*"
-                      onChange={handleFileChange}
-                      className="hidden"
-                      aria-label="Upload a real photo for Chapter of Nostalgia"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => fileInputRef.current?.click()}
-                      className="inline-flex items-center gap-2 rounded-xl border border-amberWarm-300/30 bg-amberWarm-300/10 px-3 py-1.5 text-xs font-semibold text-amberWarm-300 transition hover:bg-amberWarm-300/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-amberWarm-300"
-                    >
-                      <Upload className="h-3.5 w-3.5" aria-hidden="true" />
-                      {activePhotoSrc ? 'Preview Another' : 'Add Your Photo'}
-                    </button>
-
-                    {uploadedPreviewUrl && (
+                  {(!activePhotoSrc || uploadedPreviewUrl) && (
+                    <div className="flex items-center gap-2">
+                      <input
+                        ref={fileInputRef}
+                        type="file"
+                        accept="image/*"
+                        onChange={handleFileChange}
+                        className="hidden"
+                        aria-label="Upload a real photo for Chapter of Nostalgia"
+                      />
                       <button
                         type="button"
-                        onClick={() => {
-                          URL.revokeObjectURL(uploadedPreviewUrl);
-                          setUploadedPreviewUrl(null);
-                        }}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300 transition hover:bg-white/10"
+                        onClick={() => fileInputRef.current?.click()}
+                        className="inline-flex items-center gap-2 rounded-xl border border-amberWarm-300/30 bg-amberWarm-300/10 px-3 py-1.5 text-xs font-semibold text-amberWarm-300 transition hover:bg-amberWarm-300/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-amberWarm-300"
                       >
-                        <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                        Reset
+                        <Upload className="h-3.5 w-3.5" aria-hidden="true" />
+                        Add Your Photo
                       </button>
-                    )}
-                  </div>
+
+                      {uploadedPreviewUrl && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            URL.revokeObjectURL(uploadedPreviewUrl);
+                            setUploadedPreviewUrl(null);
+                          }}
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300 transition hover:bg-white/10"
+                        >
+                          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                          Reset
+                        </button>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

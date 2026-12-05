@@ -5,7 +5,7 @@ export function Footer() {
   const { meta, finalSurprise } = friendshipConfig;
 
   return (
-    <footer className="relative border-t border-white/10 py-14">
+    <footer className="relative border-t border-white/10 pb-24 pt-12 sm:py-14">
       <div className="section-container flex flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
         <div>
           <p className="font-display text-lg font-bold tracking-[0.24em] text-white">

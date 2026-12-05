@@ -530,7 +530,7 @@ export const friendshipConfig: FriendshipConfig = {
 
   music: {
     customAudioSrc: '', // Optional: place a copyright-safe file at public/audio/theme.mp3 and set "/audio/theme.mp3"
-    trackTitle: 'Zero Distance (Ambient Theme)',
+    trackTitle: 'Zero Distance (Ambient Mix)',
     trackSubtitle: 'Original gentle synth soundscape',
     defaultVolume: 0.35,
   },

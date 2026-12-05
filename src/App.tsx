@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { StarfieldCanvas } from './components/StarfieldCanvas';
 import { NavigationBar } from './components/NavigationBar';
 import { HeroSection } from './components/HeroSection';
@@ -16,7 +16,23 @@ import { MusicPlayer } from './components/MusicPlayer';
 import { Footer } from './components/Footer';
 
 export function App() {
-  const [journeyStarted, setJourneyStarted] = useState(false);
+  const [showNav, setShowNav] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowNav(window.scrollY > 220);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const handleStartJourney = () => {
+    const target = document.getElementById('timeline');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   return (
     <MotionConfig reducedMotion="user">
@@ -25,36 +41,22 @@ export function App() {
         <StarfieldCanvas density={115} />
         <div className="cinematic-grain" aria-hidden="true" />
 
-        {/* Floating story navigation once Sami starts the journey */}
-        <NavigationBar visible={journeyStarted} />
+        {/* Floating story navigation once visitor scrolls into the story */}
+        <NavigationBar visible={showNav} />
 
-        {/* Main cinematic experience */}
+        {/* Main cinematic experience — immediately visible with zero blocking splash gate */}
         <main className="relative z-10">
-          <HeroSection
-            journeyStarted={journeyStarted}
-            onStartJourney={() => setJourneyStarted(true)}
-          />
-
-          <AnimatePresence>
-            {journeyStarted && (
-              <motion.div
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1.0, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <FriendshipTimeline />
-                <CollegeCorner />
-                <FunnyMemories />
-                <MemoryGallery />
-                <AustraliaJourney />
-                <PersonalLetter />
-                <FriendshipCounter />
-                <FinalSurprise />
-                <SecretMessage />
-                <Footer />
-              </motion.div>
-            )}
-          </AnimatePresence>
+          <HeroSection onStartJourney={handleStartJourney} />
+          <FriendshipTimeline />
+          <CollegeCorner />
+          <FunnyMemories />
+          <MemoryGallery />
+          <AustraliaJourney />
+          <PersonalLetter />
+          <FriendshipCounter />
+          <FinalSurprise />
+          <SecretMessage />
+          <Footer />
         </main>
 
         {/* Optional user-controlled ambient soundscape */}

@@ -1,31 +1,30 @@
-/* Scoped exclusively to HeroSection — zero global selectors */
+/* Scoped exclusively to HeroSection — Twilight Indigo-Violet-Cobalt Night Sky & Horizon Theme */
 
 .hero-cinema-root {
   background:
-    radial-gradient(ellipse 80% 55% at 50% 8%, rgba(29, 78, 216, 0.2) 0%, transparent 66%),
-    radial-gradient(ellipse 56% 48% at 88% 42%, rgba(124, 58, 237, 0.2) 0%, transparent 64%),
-    radial-gradient(ellipse 58% 46% at 12% 72%, rgba(14, 165, 233, 0.16) 0%, transparent 66%),
-    linear-gradient(180deg, #020614 0%, #050c24 52%, #030715 100%);
+    radial-gradient(ellipse 85% 58% at 22% 24%, rgba(92, 74, 178, 0.42) 0%, transparent 66%),
+    radial-gradient(ellipse 70% 52% at 84% 26%, rgba(44, 72, 162, 0.34) 0%, transparent 64%),
+    radial-gradient(ellipse 95% 42% at 52% 84%, rgba(36, 86, 178, 0.32) 0%, transparent 72%),
+    linear-gradient(180deg, #16184a 0%, #342d79 34%, #263f8c 68%, #102459 86%, #070e22 100%);
 }
 
-/* Soft subtle cosmic sheen layered above midnight navy */
+/* Soft twilight sky & horizon mist glow */
 .hero-cinema-sky-glow {
   background:
-    radial-gradient(circle at 50% 18%, rgba(34, 211, 238, 0.08) 0%, transparent 45%),
-    radial-gradient(circle at 80% 52%, rgba(139, 92, 246, 0.14) 0%, transparent 48%),
-    radial-gradient(circle at 18% 78%, rgba(37, 99, 235, 0.14) 0%, transparent 50%);
+    radial-gradient(circle at 72% 14%, rgba(243, 227, 182, 0.09) 0%, transparent 28%),
+    radial-gradient(circle at 26% 32%, rgba(126, 116, 207, 0.18) 0%, transparent 48%),
+    radial-gradient(ellipse 80% 34% at 50% 82%, rgba(66, 124, 198, 0.2) 0%, transparent 65%);
 }
 
-/* Vibrant cyan-to-violet BRO! highlight matching reference */
+/* Crisp starlight-blue to twilight-lavender BRO! highlight — calm & legible */
 .hero-cinema-bro-accent {
-  background: linear-gradient(110deg, #22d3ee 0%, #38bdf8 48%, #a78bfa 100%);
+  background: linear-gradient(112deg, #c8e1fb 0%, #8ec0f4 50%, #b7b0f0 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 4px 24px rgba(34, 211, 238, 0.3));
 }
 
-/* Full uncropped portrait wrapper with true zero-edge dual-axis masking */
+/* Full uncropped portrait wrapper with ultra-soft cubic-eased dual-axis masking */
 .hero-cinema-portrait-mask-x {
   position: relative;
   width: 100%;
@@ -33,27 +32,34 @@
   margin-left: auto;
   margin-right: auto;
   pointer-events: none;
-  /* Guarantees 0% opacity at left (0%) and right (100%) edges while keeping both faces clear */
   -webkit-mask-image: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(0, 0, 0, 0.25) 6%,
-    rgba(0, 0, 0, 0.85) 14%,
-    #000 22%,
-    #000 78%,
-    rgba(0, 0, 0, 0.85) 86%,
-    rgba(0, 0, 0, 0.25) 94%,
+    rgba(0, 0, 0, 0.08) 5%,
+    rgba(0, 0, 0, 0.34) 11%,
+    rgba(0, 0, 0, 0.72) 18%,
+    rgba(0, 0, 0, 0.94) 24%,
+    #000 29%,
+    #000 71%,
+    rgba(0, 0, 0, 0.94) 76%,
+    rgba(0, 0, 0, 0.72) 82%,
+    rgba(0, 0, 0, 0.34) 89%,
+    rgba(0, 0, 0, 0.08) 95%,
     transparent 100%
   );
   mask-image: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(0, 0, 0, 0.25) 6%,
-    rgba(0, 0, 0, 0.85) 14%,
-    #000 22%,
-    #000 78%,
-    rgba(0, 0, 0, 0.85) 86%,
-    rgba(0, 0, 0, 0.25) 94%,
+    rgba(0, 0, 0, 0.08) 5%,
+    rgba(0, 0, 0, 0.34) 11%,
+    rgba(0, 0, 0, 0.72) 18%,
+    rgba(0, 0, 0, 0.94) 24%,
+    #000 29%,
+    #000 71%,
+    rgba(0, 0, 0, 0.94) 76%,
+    rgba(0, 0, 0, 0.72) 82%,
+    rgba(0, 0, 0, 0.34) 89%,
+    rgba(0, 0, 0, 0.08) 95%,
     transparent 100%
   );
 }
@@ -62,27 +68,34 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  /* Guarantees 0% opacity at top (0%) and bottom (100%) edges so zero cut-off line can appear */
   -webkit-mask-image: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(0, 0, 0, 0.14) 11%,
-    rgba(0, 0, 0, 0.72) 25%,
-    #000 37%,
-    #000 68%,
-    rgba(0, 0, 0, 0.56) 82%,
-    rgba(0, 0, 0, 0.14) 93%,
+    rgba(0, 0, 0, 0.05) 7%,
+    rgba(0, 0, 0, 0.24) 16%,
+    rgba(0, 0, 0, 0.62) 26%,
+    rgba(0, 0, 0, 0.92) 35%,
+    #000 42%,
+    #000 66%,
+    rgba(0, 0, 0, 0.82) 75%,
+    rgba(0, 0, 0, 0.45) 84%,
+    rgba(0, 0, 0, 0.14) 92%,
+    rgba(0, 0, 0, 0.03) 96%,
     transparent 100%
   );
   mask-image: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(0, 0, 0, 0.14) 11%,
-    rgba(0, 0, 0, 0.72) 25%,
-    #000 37%,
-    #000 68%,
-    rgba(0, 0, 0, 0.56) 82%,
-    rgba(0, 0, 0, 0.14) 93%,
+    rgba(0, 0, 0, 0.05) 7%,
+    rgba(0, 0, 0, 0.24) 16%,
+    rgba(0, 0, 0, 0.62) 26%,
+    rgba(0, 0, 0, 0.92) 35%,
+    #000 42%,
+    #000 66%,
+    rgba(0, 0, 0, 0.82) 75%,
+    rgba(0, 0, 0, 0.45) 84%,
+    rgba(0, 0, 0, 0.14) 92%,
+    rgba(0, 0, 0, 0.03) 96%,
     transparent 100%
   );
 }
@@ -92,93 +105,75 @@
   width: 100%;
   height: auto;
   object-fit: contain;
-  filter: brightness(0.84) contrast(1.07) saturate(0.86);
-  animation: heroCinemaBreathe 24s ease-in-out infinite alternate;
+  filter: brightness(0.86) contrast(1.04) saturate(0.88);
+  animation: heroCinemaBreathe 26s ease-in-out infinite alternate;
   will-change: transform;
 }
 
-/* Seamless radial corner vignette + upper/lower navy dissolve */
+/* Seamless twilight-indigo radial vignette + deep-navy dissolve */
 .hero-cinema-portrait-scrim {
   position: absolute;
   inset: 0;
   background:
     linear-gradient(
       180deg,
-      rgba(4, 10, 28, 0.94) 0%,
-      rgba(5, 12, 34, 0.52) 22%,
-      rgba(5, 12, 34, 0.06) 46%,
-      rgba(5, 12, 34, 0.12) 66%,
-      rgba(4, 9, 27, 0.68) 84%,
-      rgba(3, 7, 21, 0.98) 100%
+      rgba(26, 36, 94, 0.92) 0%,
+      rgba(24, 38, 96, 0.52) 18%,
+      rgba(20, 34, 86, 0.1) 38%,
+      rgba(16, 28, 72, 0.04) 52%,
+      rgba(12, 23, 58, 0.18) 68%,
+      rgba(9, 17, 42, 0.72) 84%,
+      rgba(7, 14, 34, 1) 100%
     ),
     radial-gradient(
-      ellipse 48% 48% at 50% 54%,
-      rgba(59, 130, 246, 0.04) 42%,
-      rgba(5, 12, 36, 0.55) 78%,
-      rgba(3, 7, 21, 0.95) 100%
+      ellipse 56% 52% at 50% 56%,
+      rgba(83, 142, 214, 0.02) 38%,
+      rgba(13, 24, 58, 0.46) 72%,
+      rgba(7, 14, 34, 0.92) 94%,
+      rgba(7, 14, 34, 1) 100%
     );
 }
 
-/* Subtle cosmic blue-indigo atmospheric color harmony without muddying skin tones */
+/* Soft twilight indigo-violet atmospheric color harmony */
 .hero-cinema-portrait-tint {
   position: absolute;
   inset: 0;
   background:
     radial-gradient(
       ellipse 70% 55% at 50% 18%,
-      rgba(30, 58, 138, 0.58) 0%,
+      rgba(68, 60, 148, 0.42) 0%,
       transparent 72%
     ),
     linear-gradient(
       130deg,
-      rgba(14, 165, 233, 0.12) 0%,
-      rgba(30, 58, 138, 0.2) 52%,
-      rgba(109, 40, 217, 0.24) 100%
+      rgba(92, 78, 176, 0.14) 0%,
+      rgba(34, 62, 138, 0.18) 52%,
+      rgba(66, 124, 198, 0.16) 100%
     );
   mix-blend-mode: soft-light;
 }
 
-/* Primary luminous blue-to-purple pill CTA matching reference screenshot */
+/* Refined deep-indigo pill CTA matching the reference illustration's "Get in Touch" button */
 .hero-cinema-cta-primary {
-  background: linear-gradient(95deg, #1e88ff 0%, #4472ff 50%, #8b5cf6 100%);
-  border: 1px solid rgba(165, 243, 252, 0.35);
+  background: linear-gradient(100deg, #142254 0%, #233a82 52%, #334596 100%);
+  border: 1px solid rgba(159, 196, 246, 0.34);
   box-shadow:
-    0 12px 36px -6px rgba(59, 130, 246, 0.55),
-    0 0 28px -4px rgba(139, 92, 246, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    0 14px 32px -12px rgba(3, 7, 18, 0.85),
+    inset 0 1px 0 rgba(240, 244, 252, 0.18);
   transition:
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.3s ease,
-    filter 0.3s ease;
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    filter 0.35s ease;
 }
 
 .hero-cinema-cta-primary:hover {
-  transform: translateY(-2px) scale(1.02);
-  filter: brightness(1.06);
+  transform: translateY(-2px);
+  border-color: rgba(200, 225, 251, 0.52);
+  filter: brightness(1.08);
   box-shadow:
-    0 16px 46px -6px rgba(34, 211, 238, 0.6),
-    0 0 36px -4px rgba(139, 92, 246, 0.58),
-    inset 0 1px 0 rgba(255, 255, 255, 0.36);
-}
-
-/* Subtle bottom-left cosmic planet horizon curve */
-.hero-cinema-horizon {
-  position: absolute;
-  left: -18%;
-  bottom: -140px;
-  width: 68%;
-  max-width: 520px;
-  height: 210px;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at 50% 0%,
-    rgba(56, 189, 248, 0.42) 0%,
-    rgba(37, 99, 235, 0.2) 34%,
-    rgba(3, 7, 21, 0) 72%
-  );
-  border-top: 1.5px solid rgba(103, 232, 249, 0.45);
-  box-shadow: 0 -8px 40px rgba(34, 211, 238, 0.3);
-  pointer-events: none;
+    0 18px 40px -12px rgba(3, 7, 18, 0.9),
+    inset 0 1px 0 rgba(240, 244, 252, 0.24);
 }
 
 @keyframes heroCinemaBreathe {
@@ -186,7 +181,7 @@
     transform: scale(1);
   }
   100% {
-    transform: scale(1.03);
+    transform: scale(1.025);
   }
 }
 

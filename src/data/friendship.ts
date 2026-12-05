@@ -523,10 +523,7 @@ export const friendshipConfig: FriendshipConfig = {
     password: 'sami',
     hint: 'Hint: The name of the brother this tribute is made for.',
     revealedHeading: 'You Unlocked the Brotherhood Vault',
-    revealedMessage: [
-      'No matter how many time zones sit between Bangladesh and Australia, you always have a brother waiting on the other side of the call.',
-      'Whenever life feels heavy—or whenever you just want to laugh like the old days—ring me up. Always here for you, bro.',
-    ],
+    revealedMessage: ['সবকিছুর জন্য ধন্যবাদ, ভাই! ভালো থাকিস সবসময়'],
   },
 
   music: {

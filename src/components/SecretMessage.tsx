@@ -43,7 +43,7 @@ export function SecretMessage() {
             {secretMessage.eyebrow}
           </span>
 
-          <h2 className="mt-5 font-display text-2xl font-bold text-white sm:text-3xl">
+          <h2 className="mt-5 font-display text-2xl font-bold text-ivory sm:text-3xl">
             {secretMessage.title}
           </h2>
 
@@ -80,12 +80,12 @@ export function SecretMessage() {
                       }}
                       placeholder="Enter secret word..."
                       autoComplete="off"
-                      className="w-full rounded-2xl border border-white/15 bg-midnight-950/80 py-3.5 pl-11 pr-4 text-sm text-white placeholder:text-slate-400 focus:border-cyanGlow-400 focus:outline-none focus:ring-2 focus:ring-cyanGlow-400/30"
+                      className="w-full rounded-2xl border border-ivory/12 bg-midnight-950/85 py-3.5 pl-11 pr-4 text-sm text-ivory placeholder:text-slate-400 focus:border-cyanGlow-300/45 focus:outline-none focus:ring-2 focus:ring-cyanGlow-400/20"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="rounded-2xl bg-gradient-to-r from-royal-600 to-cyanGlow-500 px-6 py-3.5 font-display text-xs font-bold uppercase tracking-[0.2em] text-white shadow-royalGlow transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-300"
+                    className="rounded-2xl border border-cyanGlow-300/30 bg-gradient-to-r from-[#17285e] to-[#284592] px-6 py-3.5 font-display text-xs font-bold uppercase tracking-[0.2em] text-ivory shadow-glass transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-300"
                   >
                     Unlock
                   </button>
@@ -109,12 +109,12 @@ export function SecretMessage() {
                 initial={{ opacity: 0, scale: 0.96, y: 12 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ duration: 0.55 }}
-                className="mt-6 rounded-2xl border border-cyanGlow-400/30 bg-cyanGlow-400/[0.08] p-6 text-left"
+                className="mt-6 rounded-2xl border border-cyanGlow-300/22 bg-midnight-950/65 p-6 text-left"
               >
                 <h3 className="font-display text-lg font-bold text-cyanGlow-300">
                   {secretMessage.revealedHeading}
                 </h3>
-                <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-100 sm:text-base">
+                <div className="bengali-copy mt-3 space-y-3 text-base text-ivory/95 sm:text-lg">
                   {secretMessage.revealedMessage.map((line, idx) => (
                     <p key={`${idx}-${line}`}>{line}</p>
                   ))}

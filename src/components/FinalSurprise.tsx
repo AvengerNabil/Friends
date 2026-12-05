@@ -1,35 +1,8 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { RotateCcw, Sparkles, Stars, X } from 'lucide-react';
+import { ArrowLeft, Sparkles, Stars, X } from 'lucide-react';
 import { friendshipConfig } from '../data/friendship';
 import { ambientAudio } from '../utils/audioEngine';
-import { StarfieldCanvas } from './StarfieldCanvas';
-
-interface SparkParticle {
-  id: number;
-  left: string;
-  size: number;
-  delay: number;
-  duration: number;
-  color: string;
-  driftX: number;
-}
-
-const SPARK_COLORS = ['#22D3EE', '#60A5FA', '#A78BFA', '#FCD34D', '#F8FAFC'];
-
-function generateSubtleConfetti(): SparkParticle[] {
-  return Array.from({ length: 34 }, (_, idx) => ({
-    id: idx,
-    left: `${(idx * 3.1 + (idx % 5) * 4) % 96 + 2}%`,
-    size: (idx % 3) * 2 + 4,
-    delay: (idx % 7) * 0.25,
-    duration: 4.5 + (idx % 5) * 0.8,
-    color: SPARK_COLORS[idx % SPARK_COLORS.length],
-    driftX: ((idx % 2 === 0 ? 1 : -1) * (18 + (idx % 4) * 12)),
-  }));
-}
-
-const CONFETTI_PARTICLES = generateSubtleConfetti();
 
 interface FinalSurpriseProps {
   onOpenLastWish: () => void;
@@ -74,7 +47,7 @@ export function FinalSurprise({ onOpenLastWish }: FinalSurpriseProps) {
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 left-1/2 h-56 w-96 -translate-x-1/2 rounded-full bg-cyanGlow-400/15 blur-[90px]"
+            className="pointer-events-none absolute -top-24 left-1/2 h-56 w-96 -translate-x-1/2 rounded-full bg-cyanGlow-400/[0.08] blur-[90px]"
           />
 
           <span className="eyebrow-pill">
@@ -82,7 +55,7 @@ export function FinalSurprise({ onOpenLastWish }: FinalSurpriseProps) {
             THE FINAL CHAPTER
           </span>
 
-          <h2 className="mt-6 font-display text-3xl font-bold text-white sm:text-5xl">
+          <h2 className="mt-6 font-display text-3xl font-bold text-ivory sm:text-5xl">
             Before You Close This Page...
           </h2>
 
@@ -94,17 +67,17 @@ export function FinalSurprise({ onOpenLastWish }: FinalSurpriseProps) {
             <button
               type="button"
               onClick={triggerSurprise}
-              className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-cyanGlow-400/50 bg-gradient-to-r from-royal-600 via-cyanGlow-500 to-nebula-600 px-9 py-4 font-display text-sm font-bold tracking-[0.18em] text-white shadow-cyanGlow transition-all duration-300 hover:scale-[1.04] hover:shadow-[0_0_65px_-6px_rgba(34,211,238,0.75)] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-300 focus-visible:ring-offset-2 focus-visible:ring-offset-midnight-950 sm:px-11 sm:py-5 sm:text-base"
+              className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-cyanGlow-300/35 bg-gradient-to-r from-[#142254] via-[#233a82] to-[#343c8e] px-9 py-4 font-display text-sm font-bold tracking-[0.18em] text-ivory shadow-glass transition-all duration-300 hover:-translate-y-0.5 hover:border-cyanGlow-200/55 hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-300 focus-visible:ring-offset-2 focus-visible:ring-offset-midnight-950 sm:px-11 sm:py-5 sm:text-base"
             >
-              <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-              <Sparkles className="relative h-5 w-5" aria-hidden="true" />
+              <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-ivory/15 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+              <Sparkles className="relative h-5 w-5 text-cyanGlow-300" aria-hidden="true" />
               <span className="relative">{finalSurprise.buttonLabel}</span>
             </button>
           </div>
         </motion.div>
       </div>
 
-      {/* Fullscreen Dark Starry Cinema Overlay */}
+      {/* Fullscreen Quiet Evening Dedication Overlay */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -115,50 +88,13 @@ export function FinalSurprise({ onOpenLastWish }: FinalSurpriseProps) {
             role="dialog"
             aria-modal="true"
             aria-label="Final Brotherhood Surprise"
-            className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-y-auto bg-[#02040d] px-5 py-14"
+            className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-y-auto bg-gradient-to-b from-[#0c1438] via-[#081028] to-[#060c1f] px-5 pb-28 pt-14 sm:py-16"
           >
-            <StarfieldCanvas density={180} intense className="!z-0" />
-
-            {/* Subtle glowing ambient nebulas */}
+            {/* Soft twilight indigo & horizon-cobalt ambient atmosphere */}
             <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
-              <div className="absolute left-1/2 top-1/3 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-royal-600/20 blur-[140px]" />
-              <div className="absolute bottom-1/4 left-1/2 h-[22rem] w-[36rem] -translate-x-1/2 rounded-full bg-nebula-600/15 blur-[130px]" />
+              <div className="absolute left-1/2 top-1/3 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-nebula-500/[0.14] blur-[140px]" />
+              <div className="absolute bottom-1/4 left-1/2 h-[22rem] w-[36rem] -translate-x-1/2 rounded-full bg-royal-500/[0.14] blur-[130px]" />
             </div>
-
-            {/* Subtle floating celebratory sparks on Finale screen */}
-            {phase === 'finale' && (
-              <div
-                aria-hidden="true"
-                className="pointer-events-none fixed inset-0 z-10 overflow-hidden"
-              >
-                {CONFETTI_PARTICLES.map((p) => (
-                  <motion.span
-                    key={p.id}
-                    initial={{ y: '-8vh', x: 0, opacity: 0, rotate: 0 }}
-                    animate={{
-                      y: '108vh',
-                      x: p.driftX,
-                      opacity: [0, 0.85, 0.85, 0],
-                      rotate: 360,
-                    }}
-                    transition={{
-                      duration: p.duration,
-                      delay: p.delay,
-                      repeat: Infinity,
-                      ease: 'linear',
-                    }}
-                    style={{
-                      left: p.left,
-                      width: `${p.size}px`,
-                      height: `${p.size * 1.4}px`,
-                      backgroundColor: p.color,
-                      boxShadow: `0 0 12px ${p.color}`,
-                    }}
-                    className="absolute top-0 rounded-full"
-                  />
-                ))}
-              </div>
-            )}
 
             {/* Close button */}
             <button
@@ -229,10 +165,10 @@ export function FinalSurprise({ onOpenLastWish }: FinalSurpriseProps) {
                           setPhase('finale');
                           ambientAudio.playSoftChime();
                         }}
-                        className="inline-flex items-center gap-2 rounded-full border border-cyanGlow-400/50 bg-cyanGlow-400/15 px-8 py-3.5 font-display text-xs font-bold uppercase tracking-[0.26em] text-cyanGlow-200 shadow-cyanGlow transition hover:bg-cyanGlow-400/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-300"
+                        className="group relative inline-flex items-center justify-center overflow-hidden rounded-full border border-cyanGlow-200/45 bg-gradient-to-r from-[#1c3170] via-[#2c4da3] to-[#474ea8] px-8 py-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-ivory shadow-[0_14px_38px_-12px_rgba(100,159,226,0.45),inset_0_1px_0_rgba(255,255,255,0.22)] transition duration-300 hover:-translate-y-0.5 hover:border-cyanGlow-200/70 hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-300 sm:px-10 sm:text-sm"
                       >
-                        <Sparkles className="h-4 w-4" aria-hidden="true" />
-                        Reveal Final Dedication
+                        <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                        <span className="relative">ONE LAST THING BEFORE YOU FLY</span>
                       </button>
                     </motion.div>
                   </motion.div>
@@ -289,22 +225,16 @@ export function FinalSurprise({ onOpenLastWish }: FinalSurpriseProps) {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ delay: 2.0, duration: 0.7 }}
-                      className="mt-9 flex w-full max-w-md flex-col items-stretch justify-center gap-3 sm:mt-10 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center"
+                      className="mt-10 flex items-center justify-center gap-3.5 sm:mt-11 sm:gap-4"
                     >
                       <button
                         type="button"
-                        onClick={() => setPhase('message')}
-                        className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-slate-300 transition hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-400"
-                      >
-                        <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                        Replay Message
-                      </button>
-                      <button
-                        type="button"
                         onClick={() => setIsOpen(false)}
-                        className="min-h-[46px] rounded-full border border-cyanGlow-400/40 bg-cyanGlow-400/10 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-cyanGlow-300 transition hover:bg-cyanGlow-400/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-400"
+                        aria-label="Back to our journey"
+                        title="Back to our journey"
+                        className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-cyanGlow-300/25 bg-midnight-900/75 text-slate-200 backdrop-blur-md transition hover:border-cyanGlow-200/50 hover:bg-midnight-800 hover:text-ivory focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-300"
                       >
-                        Back to Our Journey
+                        <ArrowLeft className="h-5 w-5" aria-hidden="true" />
                       </button>
                       <button
                         type="button"
@@ -312,10 +242,11 @@ export function FinalSurprise({ onOpenLastWish }: FinalSurpriseProps) {
                           setIsOpen(false);
                           onOpenLastWish();
                         }}
-                        className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-nebula-400/50 bg-gradient-to-r from-royal-600/35 via-nebula-600/35 to-cyanGlow-500/30 px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white shadow-[0_0_24px_-6px_rgba(139,92,246,0.55)] backdrop-blur-md transition hover:scale-[1.03] hover:border-cyanGlow-300/70 hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-300"
+                        className="group relative inline-flex min-h-[50px] items-center justify-center gap-2.5 overflow-hidden rounded-full border border-cyanGlow-200/75 bg-gradient-to-r from-[#2c54a8] via-[#4a7fd1] to-[#7c74cf] px-8 py-3.5 font-display text-xs font-bold uppercase tracking-[0.22em] text-white shadow-[0_14px_40px_-10px_rgba(142,192,244,0.55),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-white/80 hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-200 sm:px-10 sm:text-sm"
                       >
-                        <Sparkles className="h-3.5 w-3.5 text-cyanGlow-300" aria-hidden="true" />
-                        The last wish
+                        <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                        <Sparkles className="relative h-4 w-4 text-amberWarm-300" aria-hidden="true" />
+                        <span className="relative">THE LAST WISH</span>
                       </button>
                     </motion.div>
                   </motion.div>

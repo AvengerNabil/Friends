@@ -29,15 +29,15 @@ function SmartMemoryImage({ photo, className = '' }: ResolvedPhotoProps) {
   if (missing) {
     return (
       <div
-        className={`relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#0e1838] via-[#091026] to-[#131130] p-6 text-center ${className}`}
+        className={`relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#142350] via-[#0d1836] to-[#070e22] p-6 text-center ${className}`}
       >
-        <span className="font-display text-xs font-semibold uppercase tracking-[0.28em] text-cyanGlow-300/70">
+        <span className="font-display text-xs font-semibold uppercase tracking-[0.28em] text-cyanGlow-300/75">
           Frame {String(photo.id).padStart(2, '0')} / 10
         </span>
-        <div className="mt-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-cyanGlow-400/25 bg-cyanGlow-400/10 text-cyanGlow-300">
+        <div className="mt-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-cyanGlow-300/20 bg-cyanGlow-400/10 text-cyanGlow-300">
           <ImageIcon className="h-6 w-6" aria-hidden="true" />
         </div>
-        <p className="mt-4 font-display text-base font-semibold text-white">{photo.caption}</p>
+        <p className="mt-4 font-display text-base font-semibold text-ivory">{photo.caption}</p>
       </div>
     );
   }
@@ -165,7 +165,7 @@ export function MemoryGallery() {
             <Camera className="h-3.5 w-3.5" aria-hidden="true" />
             {gallery.eyebrow}
           </span>
-          <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
+          <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-ivory sm:text-5xl">
             {gallery.title}
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
@@ -177,15 +177,15 @@ export function MemoryGallery() {
             <div
               role="group"
               aria-label="Gallery layout"
-              className="inline-flex rounded-full border border-white/10 bg-white/[0.04] p-1"
+              className="inline-flex rounded-full border border-ivory/10 bg-midnight-900/80 p-1"
             >
               <button
                 type="button"
                 onClick={() => setLayoutMode('polaroid')}
                 className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition ${
                   layoutMode === 'polaroid'
-                    ? 'bg-gradient-to-r from-royal-600 to-cyanGlow-500 text-white shadow-royalGlow'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'border border-cyanGlow-300/30 bg-gradient-to-r from-[#17285e] to-[#26428e] text-ivory shadow-glass'
+                    : 'text-slate-400 hover:text-ivory'
                 }`}
               >
                 <Layers className="h-3.5 w-3.5" aria-hidden="true" />
@@ -196,8 +196,8 @@ export function MemoryGallery() {
                 onClick={() => setLayoutMode('masonry')}
                 className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition ${
                   layoutMode === 'masonry'
-                    ? 'bg-gradient-to-r from-royal-600 to-cyanGlow-500 text-white shadow-royalGlow'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'border border-cyanGlow-300/30 bg-gradient-to-r from-[#17285e] to-[#26428e] text-ivory shadow-glass'
+                    : 'text-slate-400 hover:text-ivory'
                 }`}
               >
                 <Grid2X2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -218,8 +218,8 @@ export function MemoryGallery() {
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ delay: (index % 3) * 0.06, duration: 0.55 }}
                 whileHover={{ y: -6 }}
-                className={`group polaroid-frame glass-card-hover relative overflow-hidden rounded-3xl p-3 pb-5 sm:p-3.5 sm:pb-6 ${
-                  index % 2 === 0 ? 'sm:-rotate-1' : 'sm:rotate-1'
+                className={`group polaroid-frame glass-card-hover relative overflow-hidden rounded-[1.65rem] p-3.5 pb-5 sm:p-4 sm:pb-6 ${
+                  index % 2 === 0 ? 'sm:-rotate-[0.8deg]' : 'sm:rotate-[0.8deg]'
                 } sm:hover:rotate-0 ${
                   index === 9 ? 'sm:col-span-2 lg:col-span-1 lg:col-start-2' : ''
                 }`}
@@ -231,24 +231,29 @@ export function MemoryGallery() {
                   aria-label={`Open photo ${photo.id}: ${photo.caption}`}
                 >
                   <div
-                    className={`relative w-full overflow-hidden rounded-2xl bg-midnight-950 ${getAspectClass(photo, 'polaroid')}`}
+                    className={`relative w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-midnight-950 ${getAspectClass(photo, 'polaroid')}`}
                   >
                     <SmartMemoryImage photo={photo} />
-                    <div className="pointer-events-none absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-midnight-950/70 text-white opacity-90 backdrop-blur-md transition duration-300 sm:h-9 sm:w-9 sm:opacity-0 sm:group-hover:opacity-100">
+                    {/* Subtle bottom dark gradient scrim for visual depth */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight-950/55 via-transparent to-midnight-950/20"
+                    />
+                    <div className="pointer-events-none absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-midnight-950/80 text-white opacity-90 shadow-[0_4px_14px_rgba(0,0,0,0.6)] backdrop-blur-md transition duration-300 sm:h-9 sm:w-9 sm:opacity-0 sm:group-hover:opacity-100">
                       <Maximize2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                     </div>
                   </div>
 
-                  <figcaption className="mt-3.5 flex items-start justify-between gap-3 px-1 sm:mt-4">
+                  <figcaption className="mt-3 flex items-start justify-between gap-3 rounded-xl border border-white/[0.07] bg-midnight-950/75 px-3 py-2.5 backdrop-blur-md sm:mt-3.5">
                     <div className="min-w-0">
-                      <p className="break-words font-handwriting text-xl font-semibold tracking-wide text-slate-100 sm:text-2xl">
+                      <p className="break-words font-handwriting text-xl font-semibold leading-snug tracking-wide text-slate-100 sm:text-2xl">
                         {photo.caption}
                       </p>
                       {photo.note.trim() && (
-                        <p className="mt-0.5 font-bengali text-xs text-slate-400">{photo.note}</p>
+                        <p className="mt-1 bengali-copy text-xs text-slate-300/90">{photo.note}</p>
                       )}
                     </div>
-                    <span className="mt-1 shrink-0 rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-0.5 font-display text-[11px] font-semibold text-cyanGlow-300">
+                    <span className="mt-0.5 shrink-0 rounded-full border border-cyanGlow-400/25 bg-midnight-900/90 px-2.5 py-0.5 font-display text-[11px] font-semibold text-cyanGlow-300 backdrop-blur-md">
                       #{String(photo.id).padStart(2, '0')}
                     </span>
                   </figcaption>
@@ -277,13 +282,16 @@ export function MemoryGallery() {
                     className={`relative w-full overflow-hidden bg-midnight-950 ${getAspectClass(photo, 'masonry')}`}
                   >
                     <SmartMemoryImage photo={photo} />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight-950/90 via-midnight-950/15 to-transparent opacity-85 transition group-hover:opacity-95" />
-                    <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between gap-2 sm:bottom-4 sm:left-4 sm:right-4">
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight-950/95 via-midnight-950/25 to-midnight-950/20 opacity-90 transition group-hover:opacity-100" />
+                    <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-white/15 bg-midnight-950/80 px-2.5 py-0.5 font-display text-[11px] font-semibold tracking-wider text-cyanGlow-300 shadow-[0_4px_14px_rgba(0,0,0,0.65)] backdrop-blur-md">
+                      #{String(photo.id).padStart(2, '0')}
+                    </span>
+                    <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2.5 rounded-2xl border border-white/12 bg-midnight-950/78 px-3.5 py-2.5 shadow-[0_10px_28px_rgba(0,0,0,0.7)] backdrop-blur-md sm:bottom-3.5 sm:left-3.5 sm:right-3.5">
                       <div className="min-w-0">
                         <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-cyanGlow-300">
                           Memory {String(photo.id).padStart(2, '0')}
                         </span>
-                        <p className="mt-0.5 break-words font-display text-base font-bold text-white sm:text-lg">
+                        <p className="mt-0.5 break-words font-display text-sm font-bold leading-snug text-white sm:text-base">
                           {photo.caption}
                         </p>
                       </div>
@@ -350,7 +358,7 @@ export function MemoryGallery() {
                   if (delta > 45) showPrev();
                   if (delta < -45) showNext();
                 }}
-                className="relative flex min-h-[260px] flex-1 items-center justify-center overflow-hidden bg-black/55 sm:min-h-[460px]"
+                className="relative flex min-h-[260px] flex-1 items-center justify-center overflow-hidden bg-[#050a19] sm:min-h-[460px]"
               >
                 <AnimatePresence mode="wait">
                   <motion.div

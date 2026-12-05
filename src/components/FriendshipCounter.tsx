@@ -13,7 +13,7 @@ function AnimatedNumber({
   suffix?: string;
 }) {
   const ref = useRef<HTMLSpanElement | null>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.5 });
+  const isInView = useInView(ref, { once: true, amount: 'some' });
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
@@ -62,13 +62,23 @@ function computeConfiguredDays(isoDate: string): number | null {
 }
 
 export function FriendshipCounter() {
-  const { meta, gallery } = friendshipConfig;
+  const { meta } = friendshipConfig;
   const exactDays = useMemo(
     () => computeConfiguredDays(meta.friendshipStartDate),
     [meta.friendshipStartDate]
   );
 
-  const stats = [
+  const stats: Array<{
+    id: string;
+    icon: typeof Sparkles;
+    value?: number;
+    displayText?: string;
+    prefix?: string;
+    suffix?: string;
+    label: string;
+    detail: string;
+    accent: string;
+  }> = [
     {
       id: 'years',
       icon: Sparkles,
@@ -96,11 +106,9 @@ export function FriendshipCounter() {
     {
       id: 'photos',
       icon: Camera,
-      value: gallery.photos.length,
-      prefix: '',
-      suffix: '',
-      label: 'Shared Photographs',
-      detail: 'Ten real frames kept forever',
+      displayText: '∞',
+      label: 'Infinity Moments',
+      detail: 'Countless memories kept forever',
       accent: 'text-royal-400',
     },
     {
@@ -121,7 +129,7 @@ export function FriendshipCounter() {
       suffix: '',
       label: 'Unbreakable Brotherhood',
       detail: 'Zero distance between brothers',
-      accent: 'text-emerald-300',
+      accent: 'text-sage-300',
     },
   ];
 
@@ -136,7 +144,7 @@ export function FriendshipCounter() {
           className="text-center"
         >
           <span className="eyebrow-pill">BY THE NUMBERS</span>
-          <h2 className="mt-4 font-display text-3xl font-bold text-white sm:text-4xl">
+          <h2 className="mt-4 font-display text-3xl font-bold text-ivory sm:text-4xl">
             What Seven Years Looks Like
           </h2>
         </motion.div>
@@ -155,19 +163,29 @@ export function FriendshipCounter() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ delay: idx * 0.08, duration: 0.6 }}
-                className="glass-panel glass-card-hover flex flex-col items-center rounded-3xl p-4 text-center sm:p-6"
+                className={`glass-panel glass-card-hover relative flex flex-col items-center overflow-hidden rounded-3xl p-4 text-center sm:p-6 ${
+                  idx % 2 === 1 ? 'lg:translate-y-3' : ''
+                }`}
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05] sm:h-12 sm:w-12">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-cyanGlow-300/35 to-transparent"
+                />
+                <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-ivory/10 bg-ivory/[0.04] sm:h-12 sm:w-12">
                   <Icon className={`h-5 w-5 ${stat.accent}`} aria-hidden="true" />
                 </div>
                 <p className={`mt-4 font-display text-3xl font-bold sm:mt-5 sm:text-5xl ${stat.accent}`}>
-                  <AnimatedNumber
-                    target={stat.value}
-                    prefix={stat.prefix}
-                    suffix={stat.suffix}
-                  />
+                  {stat.displayText ? (
+                    <span>{stat.displayText}</span>
+                  ) : (
+                    <AnimatedNumber
+                      target={stat.value ?? 0}
+                      prefix={stat.prefix}
+                      suffix={stat.suffix}
+                    />
+                  )}
                 </p>
-                <h3 className="mt-1.5 font-display text-sm font-semibold text-white sm:mt-2 sm:text-base">
+                <h3 className="mt-1.5 font-display text-sm font-semibold text-ivory sm:mt-2 sm:text-base">
                   {stat.label}
                 </h3>
                 <p className="mt-1 text-[11px] leading-relaxed text-slate-400 sm:text-xs">{stat.detail}</p>

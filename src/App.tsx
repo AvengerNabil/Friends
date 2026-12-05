@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { MotionConfig } from 'framer-motion';
-import { StarfieldCanvas } from './components/StarfieldCanvas';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { NavigationBar } from './components/NavigationBar';
+import { NightSkyBackdrop } from './components/NightSkyBackdrop';
+import { HorizonDivider } from './components/HorizonDivider';
 import { HeroSection } from './components/HeroSection';
 import { FriendshipTimeline } from './components/FriendshipTimeline';
 import { CollegeCorner } from './components/CollegeCorner';
@@ -65,34 +66,56 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-midnight-950 text-slate-100">
-        {/* Global starry sky & subtle cinematic grain */}
-        <StarfieldCanvas density={115} />
+      <div className="relative min-h-screen bg-midnight-950 text-ivory">
+        {/* Subtle non-interactive night-sky & rolling horizon backdrop */}
+        <NightSkyBackdrop />
+        {/* Subtle analog film-grain overlay */}
         <div className="cinematic-grain" aria-hidden="true" />
 
-        {onLastWishView ? (
-          <LastWishPage onBack={returnToMain} />
-        ) : (
-          <>
-            {/* Floating story navigation once visitor scrolls into the story */}
-            <NavigationBar visible={showNav} />
+        <AnimatePresence mode="wait">
+          {onLastWishView ? (
+            <motion.div
+              key="last-wish-view"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <LastWishPage onBack={returnToMain} />
+            </motion.div>
+          ) : (
+            <motion.div
+              key="main-tribute-view"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {/* Floating story navigation once visitor scrolls into the story */}
+              <NavigationBar visible={showNav} />
 
-            {/* Main cinematic experience — immediately visible with zero blocking splash gate */}
-            <main className="relative z-10">
-              <HeroSection onStartJourney={handleStartJourney} />
-              <FriendshipTimeline />
-              <CollegeCorner />
-              <FunnyMemories />
-              <MemoryGallery />
-              <AustraliaJourney />
-              <PersonalLetter />
-              <FriendshipCounter />
-              <FinalSurprise onOpenLastWish={openLastWish} />
-              <SecretMessage />
-              <Footer />
-            </main>
-          </>
-        )}
+              {/* Main cinematic experience — immediately visible with zero blocking splash gate */}
+              <main className="relative z-10">
+                <HeroSection onStartJourney={handleStartJourney} />
+                <FriendshipTimeline />
+                <HorizonDivider variant="arc" />
+                <CollegeCorner />
+                <FunnyMemories />
+                <HorizonDivider variant="constellation" />
+                <MemoryGallery />
+                <HorizonDivider variant="ridge" />
+                <AustraliaJourney />
+                <HorizonDivider variant="constellation" />
+                <PersonalLetter />
+                <FriendshipCounter />
+                <HorizonDivider variant="arc" />
+                <FinalSurprise onOpenLastWish={openLastWish} />
+                <SecretMessage />
+                <Footer />
+              </main>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Optional user-controlled ambient soundscape */}
         <MusicPlayer />

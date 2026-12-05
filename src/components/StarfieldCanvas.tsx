@@ -41,8 +41,22 @@ export function StarfieldCanvas({
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const configureCanvasSize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    configureCanvasSize();
 
     const palette: Record<Star['hue'], string> = {
       white: '240, 248, 255',
@@ -52,7 +66,10 @@ export function StarfieldCanvas({
     };
 
     const hues: Star['hue'][] = ['white', 'white', 'white', 'cyan', 'blue', 'purple'];
-    const starCount = Math.min(220, Math.round((width * height) / (intense ? 9500 : 15500)) + density / 2);
+    const starCount = Math.min(
+      220,
+      Math.round((width * height) / (intense ? 9500 : 15500)) + density / 2
+    );
 
     const stars: Star[] = Array.from({ length: starCount }, () => ({
       x: Math.random() * width,
@@ -67,20 +84,9 @@ export function StarfieldCanvas({
     const shootingStars: ShootingStar[] = [];
     let frameId = 0;
     let tick = 0;
+    let isRunning = false;
 
-    const handleResize = () => {
-      if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      stars.forEach((star) => {
-        if (star.x > width) star.x = Math.random() * width;
-        if (star.y > height) star.y = Math.random() * height;
-      });
-    };
-
-    window.addEventListener('resize', handleResize);
-
-    const drawFrame = () => {
+    const renderStars = () => {
       ctx.clearRect(0, 0, width, height);
       tick += 1;
 
@@ -104,7 +110,6 @@ export function StarfieldCanvas({
       }
 
       if (!prefersReducedMotion) {
-        // Rare subtle shooting star
         if (Math.random() < (intense ? 0.012 : 0.004) && shootingStars.length < 2) {
           shootingStars.push({
             x: Math.random() * width * 0.8 + width * 0.1,
@@ -145,16 +150,60 @@ export function StarfieldCanvas({
             shootingStars.splice(i, 1);
           }
         }
-
-        frameId = window.requestAnimationFrame(drawFrame);
       }
     };
 
-    drawFrame();
+    const stopLoop = () => {
+      isRunning = false;
+      if (frameId) {
+        window.cancelAnimationFrame(frameId);
+        frameId = 0;
+      }
+    };
+
+    const tickLoop = () => {
+      if (!isRunning) return;
+      renderStars();
+      frameId = window.requestAnimationFrame(tickLoop);
+    };
+
+    const startLoop = () => {
+      if (prefersReducedMotion) {
+        renderStars();
+        return;
+      }
+      if (isRunning || document.hidden) return;
+      isRunning = true;
+      frameId = window.requestAnimationFrame(tickLoop);
+    };
+
+    const handleResize = () => {
+      configureCanvasSize();
+      stars.forEach((star) => {
+        if (star.x > width) star.x = Math.random() * width;
+        if (star.y > height) star.y = Math.random() * height;
+      });
+      // Always redraw immediately so reduced-motion mode stays populated after resize
+      renderStars();
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stopLoop();
+      } else {
+        startLoop();
+      }
+    };
+
+    window.addEventListener('resize', handleResize);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    startLoop();
 
     return () => {
       window.removeEventListener('resize', handleResize);
-      if (frameId) window.cancelAnimationFrame(frameId);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      stopLoop();
     };
   }, [density, intense]);
 

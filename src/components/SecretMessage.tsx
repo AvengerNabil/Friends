@@ -80,7 +80,7 @@ export function SecretMessage() {
                       }}
                       placeholder="Enter secret word..."
                       autoComplete="off"
-                      className="w-full rounded-2xl border border-white/15 bg-midnight-950/80 py-3.5 pl-11 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-cyanGlow-400 focus:outline-none focus:ring-2 focus:ring-cyanGlow-400/30"
+                      className="w-full rounded-2xl border border-white/15 bg-midnight-950/80 py-3.5 pl-11 pr-4 text-sm text-white placeholder:text-slate-400 focus:border-cyanGlow-400 focus:outline-none focus:ring-2 focus:ring-cyanGlow-400/30"
                     />
                   </div>
                   <button
@@ -101,7 +101,7 @@ export function SecretMessage() {
                   </motion.p>
                 )}
 
-                <p className="mt-4 text-[11px] text-slate-500">{secretMessage.hint}</p>
+                <p className="mt-4 text-[11px] text-slate-400">{secretMessage.hint}</p>
               </motion.form>
             ) : (
               <motion.div
@@ -115,8 +115,8 @@ export function SecretMessage() {
                   {secretMessage.revealedHeading}
                 </h3>
                 <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-100 sm:text-base">
-                  {secretMessage.revealedMessage.map((line) => (
-                    <p key={line}>{line}</p>
+                  {secretMessage.revealedMessage.map((line, idx) => (
+                    <p key={`${idx}-${line}`}>{line}</p>
                   ))}
                 </div>
                 <button

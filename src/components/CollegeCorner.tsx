@@ -2,14 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Camera, MapPin, RotateCcw, Upload } from 'lucide-react';
 import { friendshipConfig } from '../data/friendship';
-import { buildImageCandidates } from '../utils/photoLoader';
 
 export function CollegeCorner() {
   const { collegeCorner } = friendshipConfig;
-  const candidates = buildImageCandidates(collegeCorner.photoSrc);
 
-  const [candidateIdx, setCandidateIdx] = useState(0);
-  const [configuredPhotoMissing, setConfiguredPhotoMissing] = useState(candidates.length === 0);
+  const [configuredPhotoMissing, setConfiguredPhotoMissing] = useState(!collegeCorner.photoSrc);
   const [uploadedPreviewUrl, setUploadedPreviewUrl] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -34,7 +31,7 @@ export function CollegeCorner() {
   const activePhotoSrc = uploadedPreviewUrl
     ? uploadedPreviewUrl
     : !configuredPhotoMissing
-      ? candidates[candidateIdx]
+      ? collegeCorner.photoSrc
       : null;
 
   return (
@@ -104,11 +101,7 @@ export function CollegeCorner() {
                       alt={collegeCorner.bengaliHeading}
                       onError={() => {
                         if (!uploadedPreviewUrl) {
-                          if (candidateIdx + 1 < candidates.length) {
-                            setCandidateIdx((prev) => prev + 1);
-                          } else {
-                            setConfiguredPhotoMissing(true);
-                          }
+                          setConfiguredPhotoMissing(true);
                         }
                       }}
                       className="h-full w-full object-cover transition duration-700 hover:scale-[1.02]"
@@ -130,7 +123,7 @@ export function CollegeCorner() {
                       <p className="relative mt-2 max-w-xs text-xs leading-relaxed text-slate-300/80">
                         Reserved for your real photograph of this place. Save it as{' '}
                         <code className="rounded bg-white/10 px-1.5 py-0.5 text-amberWarm-300">
-                          public/memories/badhon-school-building.jpg
+                          public/memories/badhon-school-building.webp
                         </code>{' '}
                         or preview one right now.
                       </p>

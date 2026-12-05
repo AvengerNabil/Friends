@@ -2,28 +2,19 @@ import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Calendar, Compass, MapPin, Plane, Sparkles } from 'lucide-react';
 import { friendshipConfig, type TimelineEntry } from '../data/friendship';
-import { buildImageCandidates } from '../utils/photoLoader';
 
 function OptionalTimelinePhoto({ src, alt }: { src: string; alt: string }) {
-  const candidates = buildImageCandidates(src);
-  const [candidateIdx, setCandidateIdx] = useState(0);
   const [failed, setFailed] = useState(false);
 
-  if (failed || candidates.length === 0) return null;
+  if (failed || !src) return null;
 
   return (
     <div className="mt-5 overflow-hidden rounded-2xl border border-amberWarm-300/25 bg-midnight-950/60">
       <img
-        src={candidates[candidateIdx]}
+        src={src}
         alt={alt}
         loading="lazy"
-        onError={() => {
-          if (candidateIdx + 1 < candidates.length) {
-            setCandidateIdx((prev) => prev + 1);
-          } else {
-            setFailed(true);
-          }
-        }}
+        onError={() => setFailed(true)}
         className="max-h-72 w-full object-cover transition duration-500 hover:scale-[1.02]"
       />
     </div>
@@ -129,7 +120,7 @@ function TimelineCard({ entry, index }: { entry: TimelineEntry; index: number })
               {entry.id === 7 ? (
                 <Plane className="h-3.5 w-3.5 text-cyanGlow-300" aria-hidden="true" />
               ) : (
-                <Calendar className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+                <Calendar className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
               )}
               {entry.dateLabel}
             </span>

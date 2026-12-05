@@ -90,7 +90,7 @@ export function HeroSection({ onStartJourney }: HeroSectionProps) {
           <div className="hero-cinema-portrait-mask-x">
             <div className="hero-cinema-portrait-stage">
               <img
-                src="/images/hero-brothers.jpg"
+                src="/images/hero-brothers.webp"
                 alt="Nokib and Sami smiling together"
                 loading="eager"
                 decoding="async"

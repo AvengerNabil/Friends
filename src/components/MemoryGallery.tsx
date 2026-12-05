@@ -11,20 +11,20 @@ import {
   X,
 } from 'lucide-react';
 import { friendshipConfig, type MemoryPhoto } from '../data/friendship';
-import { buildImageCandidates } from '../utils/photoLoader';
 
 type LayoutMode = 'polaroid' | 'masonry';
 
 interface ResolvedPhotoProps {
   photo: MemoryPhoto;
   className?: string;
-  onStatusChange?: (loaded: boolean, activeUrl: string | null) => void;
 }
 
-function SmartMemoryImage({ photo, className = '', onStatusChange }: ResolvedPhotoProps) {
-  const candidates = buildImageCandidates(photo.src);
-  const [idx, setIdx] = useState(0);
-  const [missing, setMissing] = useState(candidates.length === 0);
+function SmartMemoryImage({ photo, className = '' }: ResolvedPhotoProps) {
+  const [missing, setMissing] = useState(!photo.src);
+
+  useEffect(() => {
+    setMissing(!photo.src);
+  }, [photo.src]);
 
   if (missing) {
     return (
@@ -44,19 +44,11 @@ function SmartMemoryImage({ photo, className = '', onStatusChange }: ResolvedPho
 
   return (
     <img
-      src={candidates[idx]}
+      src={photo.src}
       alt={`${photo.caption} — Nokib and Sami memory ${photo.id}`}
       loading="lazy"
       decoding="async"
-      onLoad={() => onStatusChange?.(true, candidates[idx])}
-      onError={() => {
-        if (idx + 1 < candidates.length) {
-          setIdx((prev) => prev + 1);
-        } else {
-          setMissing(true);
-          onStatusChange?.(false, null);
-        }
-      }}
+      onError={() => setMissing(true)}
       className={`h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.04] ${className}`}
     />
   );
@@ -67,9 +59,21 @@ export function MemoryGallery() {
   const [layoutMode, setLayoutMode] = useState<LayoutMode>('polaroid');
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
-  const openLightbox = (index: number) => setActiveIndex(index);
-  const closeLightbox = useCallback(() => setActiveIndex(null), []);
+  const openLightbox = (index: number) => {
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    setActiveIndex(index);
+  };
+
+  const closeLightbox = useCallback(() => {
+    setActiveIndex(null);
+    window.requestAnimationFrame(() => {
+      previousFocusRef.current?.focus();
+    });
+  }, []);
 
   const showPrev = useCallback(() => {
     setActiveIndex((prev) =>
@@ -84,15 +88,52 @@ export function MemoryGallery() {
   useEffect(() => {
     if (activeIndex === null) return;
 
+    // Focus close button immediately on open
+    const focusTimer = window.requestAnimationFrame(() => {
+      closeButtonRef.current?.focus();
+    });
+
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') closeLightbox();
-      if (event.key === 'ArrowLeft') showPrev();
-      if (event.key === 'ArrowRight') showNext();
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeLightbox();
+        return;
+      }
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        showPrev();
+        return;
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        showNext();
+        return;
+      }
+      if (event.key === 'Tab' && dialogRef.current) {
+        const focusable = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey) {
+          if (document.activeElement === first || !dialogRef.current.contains(document.activeElement)) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !dialogRef.current.contains(document.activeElement)) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     };
 
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKeyDown);
     return () => {
+      window.cancelAnimationFrame(focusTimer);
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
     };
@@ -258,17 +299,18 @@ export function MemoryGallery() {
         )}
       </div>
 
-      {/* Fullscreen Touch-Swipeable Cinema Lightbox */}
+      {/* Fullscreen Focus-Trapped, Touch-Swipeable Cinema Lightbox */}
       <AnimatePresence>
         {activePhoto && activeIndex !== null && (
           <motion.div
+            ref={dialogRef}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             role="dialog"
             aria-modal="true"
-            aria-label={`Photo ${activePhoto.id}: ${activePhoto.caption}`}
+            aria-label={`Photo lightbox: Photo ${activePhoto.id} of ${gallery.photos.length} — ${activePhoto.caption}`}
             className="fixed inset-0 z-50 flex items-center justify-center bg-midnight-950/95 p-3 backdrop-blur-xl sm:p-8"
             onClick={closeLightbox}
           >
@@ -286,6 +328,7 @@ export function MemoryGallery() {
                   Photo {String(activeIndex + 1).padStart(2, '0')} / {gallery.photos.length}
                 </span>
                 <button
+                  ref={closeButtonRef}
                   type="button"
                   onClick={closeLightbox}
                   aria-label="Close lightbox"
@@ -353,7 +396,7 @@ export function MemoryGallery() {
                     </p>
                   )}
                 </div>
-                <span className="text-[11px] text-slate-500">
+                <span className="text-[11px] text-slate-400">
                   <span className="sm:hidden">Swipe left / right or tap arrows</span>
                   <span className="hidden sm:inline">Use ← / → keys or ESC</span>
                 </span>

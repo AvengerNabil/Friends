@@ -20,57 +20,56 @@
   position: absolute;
   left: 50%;
   bottom: 0;
-  width: min(100%, 980px);
-  height: 54vh;
-  min-height: 310px;
-  max-height: 540px;
+  width: min(100%, 720px, 74vh);
+  width: min(100%, 720px, 74svh);
+  height: auto;
   transform: translateX(-50%);
   pointer-events: none;
   overflow: hidden;
   /* Organic elliptical feather mask so no rectangular edge ever exists */
   -webkit-mask-image: radial-gradient(
-    ellipse 68% 78% at 50% 72%,
-    rgba(0, 0, 0, 0.98) 18%,
-    rgba(0, 0, 0, 0.72) 48%,
-    rgba(0, 0, 0, 0.2) 73%,
-    rgba(0, 0, 0, 0) 95%
+    ellipse 78% 78% at 50% 62%,
+    rgba(0, 0, 0, 0.98) 28%,
+    rgba(0, 0, 0, 0.78) 56%,
+    rgba(0, 0, 0, 0.24) 79%,
+    rgba(0, 0, 0, 0) 97%
   );
   mask-image: radial-gradient(
-    ellipse 68% 78% at 50% 72%,
-    rgba(0, 0, 0, 0.98) 18%,
-    rgba(0, 0, 0, 0.72) 48%,
-    rgba(0, 0, 0, 0.2) 73%,
-    rgba(0, 0, 0, 0) 95%
+    ellipse 78% 78% at 50% 62%,
+    rgba(0, 0, 0, 0.98) 28%,
+    rgba(0, 0, 0, 0.78) 56%,
+    rgba(0, 0, 0, 0.24) 79%,
+    rgba(0, 0, 0, 0) 97%
   );
 }
 
 @media (max-width: 640px) {
   .hero-cinema-memory-wrap {
-    width: 112%;
-    height: 44vh;
-    min-height: 270px;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
     -webkit-mask-image: radial-gradient(
-      ellipse 78% 76% at 50% 70%,
-      rgba(0, 0, 0, 0.98) 20%,
-      rgba(0, 0, 0, 0.7) 50%,
-      rgba(0, 0, 0, 0.16) 76%,
-      rgba(0, 0, 0, 0) 96%
+      ellipse 84% 78% at 50% 60%,
+      rgba(0, 0, 0, 0.98) 32%,
+      rgba(0, 0, 0, 0.8) 58%,
+      rgba(0, 0, 0, 0.24) 82%,
+      rgba(0, 0, 0, 0) 98%
     );
     mask-image: radial-gradient(
-      ellipse 78% 76% at 50% 70%,
-      rgba(0, 0, 0, 0.98) 20%,
-      rgba(0, 0, 0, 0.7) 50%,
-      rgba(0, 0, 0, 0.16) 76%,
-      rgba(0, 0, 0, 0) 96%
+      ellipse 84% 78% at 50% 60%,
+      rgba(0, 0, 0, 0.98) 32%,
+      rgba(0, 0, 0, 0.8) 58%,
+      rgba(0, 0, 0, 0.24) 82%,
+      rgba(0, 0, 0, 0) 98%
     );
   }
 }
 
 .hero-cinema-memory-img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 34%;
+  height: auto;
+  object-fit: contain;
   /* Keeps natural facial tones recognizable while harmonizing with midnight navy */
   filter: brightness(0.78) contrast(1.06) saturate(0.86);
   animation: heroCinemaBreathe 24s ease-in-out infinite alternate;

@@ -268,7 +268,7 @@ export const friendshipConfig: FriendshipConfig = {
       "One day, we'll meet there again. Maybe older, maybe busier, but still the same two idiots.",
     editableNote:
       'এখানেই আমাদের প্লান হইসিলো ঢাকায় মুভ করার। একি কলেজ, একি জায়গা আরো কত্ত কি! \nযদিও ভাগ্য আমাদের জার্নি আলাদা করে দিসিলো কিন্তু ডেস্টিনেশন একি রাখসে। \nএখন তো মানোস? যা হয় ভালোর জন্যই হয়? \nদোয়া করি আরো ভালো থাক 💙',
-    photoSrc: '/memories/badhon-school-building.jpg',
+    photoSrc: '/memories/badhon-school-building.webp',
     photoCaption: 'বাধন স্কুল বিল্ডিং',
   },
 
@@ -342,8 +342,8 @@ export const friendshipConfig: FriendshipConfig = {
     photos: [
       {
         id: 1,
-        src: '/memories/memory-01-kochi-sami.jpg',
-        filename: 'memory-01-kochi-sami.jpg',
+        src: '/memories/memory-01-kochi-sami.webp',
+        filename: 'memory-01-kochi-sami.webp',
         caption: 'The Beginning (কচি সামি)',
         note: '',
         orientation: 'landscape',
@@ -351,8 +351,8 @@ export const friendshipConfig: FriendshipConfig = {
       },
       {
         id: 2,
-        src: '/memories/memory-02-boro-sami.jpg',
-        filename: 'memory-02-boro-sami.jpg',
+        src: '/memories/memory-02-boro-sami.webp',
+        filename: 'memory-02-boro-sami.webp',
         caption: 'বড় হয়ে গেসে সামি ভাই',
         note: '',
         orientation: 'landscape',
@@ -369,8 +369,8 @@ export const friendshipConfig: FriendshipConfig = {
       },
       {
         id: 4,
-        src: '/memories/memory-04-real.jpg',
-        filename: 'memory-04-real.jpg',
+        src: '/memories/memory-04-real.webp',
+        filename: 'memory-04-real.webp',
         caption: 'যখন আমি মোটা ছিলাম',
         note: '',
         orientation: 'landscape',
@@ -387,8 +387,8 @@ export const friendshipConfig: FriendshipConfig = {
       },
       {
         id: 6,
-        src: '/memories/memory-06-real.jpg',
-        filename: 'memory-06-real.jpg',
+        src: '/memories/memory-06-real.webp',
+        filename: 'memory-06-real.webp',
         caption: 'পোকোর চিকনা মালিক 👀',
         note: '',
         orientation: 'landscape',
@@ -405,8 +405,8 @@ export const friendshipConfig: FriendshipConfig = {
       },
       {
         id: 8,
-        src: '/memories/memory-08-real.jpg',
-        filename: 'memory-08-real.jpg',
+        src: '/memories/memory-08-real.webp',
+        filename: 'memory-08-real.webp',
         caption: 'জার্নি টূ বরিশাল',
         note: '',
         orientation: 'landscape',
@@ -437,9 +437,9 @@ export const friendshipConfig: FriendshipConfig = {
     eyebrow: 'ACROSS OCEANS · SAME BROTHERHOOD',
     routeOrigin: 'BANGLADESH 🇧🇩',
     routeDestination: 'AUSTRALIA 🇦🇺',
-    bangladeshPhotoSrc: '/images/bangladesh.jpg',
+    bangladeshPhotoSrc: '/images/bangladesh.webp',
     bangladeshCaption: 'Home · Where seven years of brotherhood began',
-    australiaPhotoSrc: '/images/australia.jpg',
+    australiaPhotoSrc: '/images/australia.webp',
     australiaCaption: 'New Horizon · Big dreams waiting ahead',
     heading: 'A NEW COUNTRY. A NEW BEGINNING.',
     paragraphs: [

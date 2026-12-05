@@ -1,35 +1,22 @@
-# How to Add Your 10 Real Photographs
+# Our 10 Real Photographs (`public/memories/`)
 
-Place your 10 photographs of Nokib & Sami inside this folder (`public/memories/`).
+All 10 brotherhood photographs and the Chapter of Nostalgia photo live inside this folder (`public/memories/`).
 
-## Step 1: Rename your 10 photos
-Rename them cleanly as:
-- `memory-01.jpg` — The Beginning
-- `memory-02.jpg` — The Early Days
-- `memory-03.jpg` — Another Crazy Memory
-- `memory-04.jpg` — College Days
-- `memory-05.jpg` — The Unforgettable Moments
-- `memory-06.jpg` — Our Random Adventures
-- `memory-07.jpg` — The Brotherhood
-- `memory-08.jpg` — The Laughs
-- `memory-09.jpg` — Seven Years of Memories
-- `memory-10.jpg` — Until We Meet Again
+## Current Gallery Files
+- `memory-01-kochi-sami.webp` — The Beginning (কচি সামি)
+- `memory-02-boro-sami.webp` — বড় হয়ে গেসে সামি ভাই
+- `memory-03-real.jpg` — সেই ঐতিহাসিক ভবিষ্যৎবানী
+- `memory-04-real.webp` — যখন আমি মোটা ছিলাম
+- `memory-05-real.jpg` — জীবনে প্রথম গিফট পাওয়া টি- শার্ট, (থ্যাংক য়্যু)
+- `memory-06-real.webp` — পোকোর চিকনা মালিক 👀
+- `memory-07-real.jpg` — জার্নি টু ঢাকা
+- `memory-08-real.webp` — জার্নি টূ বরিশাল
+- `memory-09-real.jpg` — Two Idiot
+- `memory-10-real.jpg` — আবার দেখা হবে....
 
-> **Using `.png`, `.jpeg`, or `.webp`?**
-> No problem! The gallery automatically checks `.jpg`, `.jpeg`, `.png`, and `.webp` for every slot, or you can edit the exact file paths in `src/data/friendship.ts`.
+## Chapter of Nostalgia Photo
+- `badhon-school-building.webp` — বাধন স্কুল বিল্ডিং
 
-## Step 2 (Optional): Add a photo of সরকারি আব্দুল জব্বার কলেজের কর্ণার
-If you have a real photo of the college corner, save it here as:
-- `college-corner.jpg` (or `.png` / `.jpeg` / `.webp`)
-
-It will automatically appear in both the Timeline spotlight and the "Our Forever Place" section!
-
-## Step 3: Customize captions, dates, letter, & secret password
-Open `src/data/friendship.ts` to edit:
-- Photo captions and notes
-- Exact friendship start date (to enable the live exact days counter)
-- Timeline dates & personal stories
-- Funny memory vault stories
-- Personal letter text
-- Secret password & hidden message
-- Optional custom background music (`public/audio/theme.mp3`)
+## Replacing Photos or Updating Captions
+- Replace any file above with the exact same filename, or add a new file and update its exact `src` path in `src/data/friendship.ts`.
+- Customize captions, timeline entries, letter text, secret password, or optional custom audio (`public/audio/theme.mp3`) in `src/data/friendship.ts`.

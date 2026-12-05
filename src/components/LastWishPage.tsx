@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Image as ImageIcon, Sparkles } from 'lucide-react';
-import { buildImageCandidates } from '../utils/photoLoader';
 
 interface LastWishPageProps {
   onBack: () => void;
@@ -10,9 +9,7 @@ interface LastWishPageProps {
 const LAST_WISH_SRC = '/images/last-wish.jpg';
 
 export function LastWishPage({ onBack }: LastWishPageProps) {
-  const candidates = buildImageCandidates(LAST_WISH_SRC);
-  const [candidateIdx, setCandidateIdx] = useState(0);
-  const [failed, setFailed] = useState(candidates.length === 0);
+  const [failed, setFailed] = useState(false);
 
   return (
     <main className="relative z-10 flex min-h-[100svh] w-full flex-col items-center justify-center px-5 pb-28 pt-12 sm:px-8 sm:py-16">
@@ -47,17 +44,11 @@ export function LastWishPage({ onBack }: LastWishPageProps) {
           <div className="relative overflow-hidden rounded-2xl bg-midnight-950/80">
             {!failed ? (
               <img
-                src={candidates[candidateIdx]}
+                src={LAST_WISH_SRC}
                 alt="The last wish from Nokib to Sami"
                 loading="eager"
                 decoding="async"
-                onError={() => {
-                  if (candidateIdx + 1 < candidates.length) {
-                    setCandidateIdx((prev) => prev + 1);
-                  } else {
-                    setFailed(true);
-                  }
-                }}
+                onError={() => setFailed(true)}
                 className="block h-auto w-full object-contain"
               />
             ) : (

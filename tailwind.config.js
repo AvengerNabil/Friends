@@ -33,7 +33,7 @@ export default {
       fontFamily: {
         display: ['"Space Grotesk"', '"Plus Jakarta Sans"', '"Hind Siliguri"', 'system-ui', 'sans-serif'],
         sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'system-ui', 'sans-serif'],
-        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        serif: ['"Cormorant Garamond"', '"Noto Serif Bengali"', 'Georgia', 'serif'],
         handwriting: ['"Caveat"', '"Hind Siliguri"', 'cursive'],
         bengali: ['"Noto Serif Bengali"', '"Hind Siliguri"', 'sans-serif'],
       },

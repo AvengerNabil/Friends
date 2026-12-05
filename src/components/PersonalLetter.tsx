@@ -73,6 +73,7 @@ export function PersonalLetter() {
           <div className="relative mt-8 space-y-5 font-serif text-xl leading-[1.75] text-slate-100/95 sm:text-2xl sm:leading-[1.8]">
             {letter.paragraphs.map((paragraph, idx) => {
               const isShortPunch = paragraph.length < 36;
+              const isBengaliParagraph = /[\u0980-\u09FF]/.test(paragraph) && !paragraph.includes(meta.specialPlaceBengali);
               return (
                 <motion.p
                   key={`${idx}-${paragraph.slice(0, 18)}`}
@@ -84,11 +85,13 @@ export function PersonalLetter() {
                     delay: Math.min(idx * 0.03, 0.25),
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className={
-                    isShortPunch
-                      ? 'font-medium text-blue-100'
-                      : 'text-slate-200/90'
-                  }
+                  className={`whitespace-pre-line break-words ${
+                    isBengaliParagraph
+                      ? 'font-bengali text-[1.06rem] leading-[1.85] text-blue-100/95 sm:text-[1.24rem] sm:leading-[1.9]'
+                      : isShortPunch
+                        ? 'font-medium text-blue-100'
+                        : 'text-slate-200/90'
+                  }`}
                 >
                   {renderParagraphWithBengali(paragraph, meta.specialPlaceBengali)}
                 </motion.p>

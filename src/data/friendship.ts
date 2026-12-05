@@ -263,14 +263,14 @@ export const friendshipConfig: FriendshipConfig = {
   collegeCorner: {
     eyebrow: 'CHAPTER OF NOSTALGIA',
     title: 'OUR FOREVER PLACE',
-    bengaliHeading: 'সরকারি আব্দুল জব্বার কলেজের কর্ণার',
+    bengaliHeading: 'বাধন স্কুল বিল্ডিং',
     supportingText: 'One corner. Countless conversations. Unlimited memories.',
     additionalLine:
       "One day, we'll meet there again. Maybe older, maybe busier, but still the same two idiots.",
     editableNote:
-      '[Editable personal memory] Add what made this exact corner unforgettable for both of you — the tea breaks, endless adda, or just standing there talking about life.',
-    photoSrc: '/memories/college-corner.jpg',
-    photoCaption: 'সরকারি আব্দুল জব্বার কলেজের কর্ণার — Optional real photo',
+      'এখানেই আমাদের প্লান হইসিলো ঢাকায় মুভ করার। একি কলেজ, একি জায়গা আরো কত্ত কি! \nযদিও ভাগ্য আমাদের জার্নি আলাদা করে দিসিলো কিন্তু ডেস্টিনেশন একি রাখসে। \nএখন তো মানোস? যা হয় ভালোর জন্যই হয়? \nদোয়া করি আরো ভালো থাক 💙',
+    photoSrc: '/memories/badhon-school-building.jpg',
+    photoCaption: 'বাধন স্কুল বিল্ডিং',
   },
 
   funnyMemories: {

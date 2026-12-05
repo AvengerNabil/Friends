@@ -31,10 +31,10 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        display: ['"Space Grotesk"', '"Plus Jakarta Sans"', '"Hind Siliguri"', 'system-ui', 'sans-serif'],
         sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'system-ui', 'sans-serif'],
         serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        handwriting: ['"Caveat"', 'cursive'],
+        handwriting: ['"Caveat"', '"Hind Siliguri"', 'cursive'],
         bengali: ['"Noto Serif Bengali"', '"Hind Siliguri"', 'sans-serif'],
       },
       backgroundImage: {

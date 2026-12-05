@@ -273,7 +273,9 @@ export function MemoryGallery() {
                       <p className="font-handwriting text-2xl font-semibold tracking-wide text-slate-100">
                         {photo.caption}
                       </p>
-                      <p className="mt-0.5 font-bengali text-xs text-slate-400">{photo.note}</p>
+                      {photo.note.trim() && (
+                        <p className="mt-0.5 font-bengali text-xs text-slate-400">{photo.note}</p>
+                      )}
                     </div>
                     <span className="mt-1 shrink-0 rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-0.5 font-display text-[11px] font-semibold text-cyanGlow-300">
                       #{String(photo.id).padStart(2, '0')}
@@ -403,9 +405,11 @@ export function MemoryGallery() {
                   <h3 className="font-display text-lg font-bold text-white sm:text-xl">
                     {activePhoto.caption}
                   </h3>
-                  <p className="font-bengali text-xs text-slate-400 sm:text-sm">
-                    {activePhoto.note}
-                  </p>
+                  {activePhoto.note.trim() && (
+                    <p className="font-bengali text-xs text-slate-400 sm:text-sm">
+                      {activePhoto.note}
+                    </p>
+                  )}
                 </div>
                 <span className="text-xs text-slate-500">Use ← / → keys or ESC</span>
               </div>

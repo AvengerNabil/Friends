@@ -85,18 +85,20 @@ export function HeroSection({ onStartJourney }: HeroSectionProps) {
           </p>
         </div>
 
-        {/* Cleanly Blended Original Portrait — Full Width Uncropped Across All Devices */}
-        <div className="-mx-2 -mt-3 sm:-mx-4 sm:-mt-5">
-          <div className="hero-cinema-portrait-stage">
-            <img
-              src="/images/hero-brothers.jpg"
-              alt="Nokib and Sami smiling together"
-              loading="eager"
-              decoding="async"
-              className="hero-cinema-portrait-img"
-            />
-            <div aria-hidden="true" className="hero-cinema-portrait-tint" />
-            <div aria-hidden="true" className="hero-cinema-portrait-scrim" />
+        {/* Cleanly Blended Original Portrait — True Zero-Edge Feathering Across All 4 Sides */}
+        <div className="-mx-5 -mt-6 sm:-mx-8 sm:-mt-8">
+          <div className="hero-cinema-portrait-mask-x">
+            <div className="hero-cinema-portrait-stage">
+              <img
+                src="/images/hero-brothers.jpg"
+                alt="Nokib and Sami smiling together"
+                loading="eager"
+                decoding="async"
+                className="hero-cinema-portrait-img"
+              />
+              <div aria-hidden="true" className="hero-cinema-portrait-tint" />
+              <div aria-hidden="true" className="hero-cinema-portrait-scrim" />
+            </div>
           </div>
         </div>
 

@@ -1,0 +1,164 @@
+/* Scoped exclusively to HeroSection — zero global selectors */
+
+.hero-cinema-root {
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 10%, rgba(30, 64, 175, 0.19) 0%, transparent 66%),
+    radial-gradient(ellipse 52% 44% at 82% 24%, rgba(124, 58, 237, 0.13) 0%, transparent 64%),
+    radial-gradient(ellipse 50% 42% at 18% 30%, rgba(14, 116, 144, 0.11) 0%, transparent 64%),
+    linear-gradient(180deg, #020512 0%, #04091b 58%, #030612 100%);
+}
+
+/* Soft subtle hero star sheen layered above midnight navy */
+.hero-cinema-sky-glow {
+  background:
+    radial-gradient(circle at 50% 28%, rgba(34, 211, 238, 0.08) 0%, transparent 48%),
+    radial-gradient(circle at 50% 78%, rgba(59, 130, 246, 0.11) 0%, transparent 52%);
+}
+
+/* Borderless memory backdrop emerging smoothly from the lower night sky */
+.hero-cinema-memory-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(100%, 980px);
+  height: 54vh;
+  min-height: 310px;
+  max-height: 540px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  overflow: hidden;
+  /* Organic elliptical feather mask so no rectangular edge ever exists */
+  -webkit-mask-image: radial-gradient(
+    ellipse 68% 78% at 50% 72%,
+    rgba(0, 0, 0, 0.98) 18%,
+    rgba(0, 0, 0, 0.72) 48%,
+    rgba(0, 0, 0, 0.2) 73%,
+    rgba(0, 0, 0, 0) 95%
+  );
+  mask-image: radial-gradient(
+    ellipse 68% 78% at 50% 72%,
+    rgba(0, 0, 0, 0.98) 18%,
+    rgba(0, 0, 0, 0.72) 48%,
+    rgba(0, 0, 0, 0.2) 73%,
+    rgba(0, 0, 0, 0) 95%
+  );
+}
+
+@media (max-width: 640px) {
+  .hero-cinema-memory-wrap {
+    width: 112%;
+    height: 44vh;
+    min-height: 270px;
+    -webkit-mask-image: radial-gradient(
+      ellipse 78% 76% at 50% 70%,
+      rgba(0, 0, 0, 0.98) 20%,
+      rgba(0, 0, 0, 0.7) 50%,
+      rgba(0, 0, 0, 0.16) 76%,
+      rgba(0, 0, 0, 0) 96%
+    );
+    mask-image: radial-gradient(
+      ellipse 78% 76% at 50% 70%,
+      rgba(0, 0, 0, 0.98) 20%,
+      rgba(0, 0, 0, 0.7) 50%,
+      rgba(0, 0, 0, 0.16) 76%,
+      rgba(0, 0, 0, 0) 96%
+    );
+  }
+}
+
+.hero-cinema-memory-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 34%;
+  /* Keeps natural facial tones recognizable while harmonizing with midnight navy */
+  filter: brightness(0.78) contrast(1.06) saturate(0.86);
+  animation: heroCinemaBreathe 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Midnight navy upper, side, and lower scrims so text stays 100% dominant */
+.hero-cinema-memory-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(3, 6, 18, 0.98) 0%,
+      rgba(4, 9, 27, 0.78) 24%,
+      rgba(6, 13, 38, 0.28) 52%,
+      rgba(4, 9, 27, 0.42) 78%,
+      rgba(3, 6, 18, 0.96) 100%
+    ),
+    radial-gradient(
+      ellipse 70% 60% at 50% 62%,
+      rgba(37, 99, 235, 0.14) 0%,
+      rgba(3, 6, 18, 0.55) 78%
+    );
+}
+
+/* Subtle cool-navy color wash that binds photo into the night atmosphere */
+.hero-cinema-memory-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(14, 165, 233, 0.12) 0%,
+    rgba(30, 58, 138, 0.16) 50%,
+    rgba(109, 40, 217, 0.14) 100%
+  );
+  mix-blend-mode: soft-light;
+}
+
+/* Elegant cyan headline typography */
+.hero-cinema-heading {
+  background: linear-gradient(180deg, #f8fafc 0%, #cffafe 42%, #38bdf8 82%, #818cf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 28px rgba(34, 211, 238, 0.22));
+}
+
+/* Minimalist cinematic CTA button */
+.hero-cinema-cta {
+  background: linear-gradient(
+    135deg,
+    rgba(14, 116, 144, 0.26) 0%,
+    rgba(37, 99, 235, 0.32) 52%,
+    rgba(124, 58, 237, 0.28) 100%
+  );
+  border: 1px solid rgba(103, 232, 249, 0.42);
+  box-shadow:
+    0 14px 40px -12px rgba(6, 182, 212, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+.hero-cinema-cta:hover {
+  transform: translateY(-2px) scale(1.02);
+  border-color: rgba(165, 243, 252, 0.78);
+  box-shadow:
+    0 18px 50px -10px rgba(34, 211, 238, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+@keyframes heroCinemaBreathe {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cinema-memory-img {
+    animation: none;
+  }
+}

@@ -31,7 +31,11 @@ function generateSubtleConfetti(): SparkParticle[] {
 
 const CONFETTI_PARTICLES = generateSubtleConfetti();
 
-export function FinalSurprise() {
+interface FinalSurpriseProps {
+  onOpenLastWish: () => void;
+}
+
+export function FinalSurprise({ onOpenLastWish }: FinalSurpriseProps) {
   const { finalSurprise } = friendshipConfig;
   const [isOpen, setIsOpen] = useState(false);
   const [phase, setPhase] = useState<'message' | 'finale'>('message');
@@ -290,7 +294,7 @@ export function FinalSurprise() {
                       <button
                         type="button"
                         onClick={() => setPhase('message')}
-                        className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-slate-300 transition hover:bg-white/10 hover:text-white"
+                        className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-slate-300 transition hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-400"
                       >
                         <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                         Replay Message
@@ -298,9 +302,20 @@ export function FinalSurprise() {
                       <button
                         type="button"
                         onClick={() => setIsOpen(false)}
-                        className="rounded-full border border-cyanGlow-400/40 bg-cyanGlow-400/10 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-cyanGlow-300 transition hover:bg-cyanGlow-400/20"
+                        className="rounded-full border border-cyanGlow-400/40 bg-cyanGlow-400/10 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-cyanGlow-300 transition hover:bg-cyanGlow-400/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-400"
                       >
                         Back to Our Journey
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsOpen(false);
+                          onOpenLastWish();
+                        }}
+                        className="inline-flex items-center gap-2 rounded-full border border-nebula-400/50 bg-gradient-to-r from-royal-600/35 via-nebula-600/35 to-cyanGlow-500/30 px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white shadow-[0_0_24px_-6px_rgba(139,92,246,0.55)] backdrop-blur-md transition hover:scale-[1.03] hover:border-cyanGlow-300/70 hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow-300"
+                      >
+                        <Sparkles className="h-3.5 w-3.5 text-cyanGlow-300" aria-hidden="true" />
+                        The last wish
                       </button>
                     </motion.div>
                   </motion.div>

@@ -14,17 +14,30 @@ import { FinalSurprise } from './components/FinalSurprise';
 import { SecretMessage } from './components/SecretMessage';
 import { MusicPlayer } from './components/MusicPlayer';
 import { Footer } from './components/Footer';
+import { LastWishPage } from './components/LastWishPage';
+
+function isLastWishRoute(): boolean {
+  return window.location.pathname.replace(/\/+$/, '') === '/last-wish';
+}
 
 export function App() {
   const [showNav, setShowNav] = useState(false);
+  const [onLastWishView, setOnLastWishView] = useState<boolean>(() => isLastWishRoute());
 
   useEffect(() => {
     const onScroll = () => {
       setShowNav(window.scrollY > 220);
     };
+    const onPopState = () => {
+      setOnLastWishView(isLastWishRoute());
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('popstate', onPopState);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('popstate', onPopState);
+    };
   }, []);
 
   const handleStartJourney = () => {
@@ -34,6 +47,22 @@ export function App() {
     }
   };
 
+  const openLastWish = () => {
+    if (!isLastWishRoute()) {
+      window.history.pushState({ view: 'last-wish' }, '', '/last-wish');
+    }
+    setOnLastWishView(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const returnToMain = () => {
+    if (isLastWishRoute()) {
+      window.history.pushState({ view: 'home' }, '', '/');
+    }
+    setOnLastWishView(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen bg-midnight-950 text-slate-100">
@@ -41,23 +70,29 @@ export function App() {
         <StarfieldCanvas density={115} />
         <div className="cinematic-grain" aria-hidden="true" />
 
-        {/* Floating story navigation once visitor scrolls into the story */}
-        <NavigationBar visible={showNav} />
+        {onLastWishView ? (
+          <LastWishPage onBack={returnToMain} />
+        ) : (
+          <>
+            {/* Floating story navigation once visitor scrolls into the story */}
+            <NavigationBar visible={showNav} />
 
-        {/* Main cinematic experience — immediately visible with zero blocking splash gate */}
-        <main className="relative z-10">
-          <HeroSection onStartJourney={handleStartJourney} />
-          <FriendshipTimeline />
-          <CollegeCorner />
-          <FunnyMemories />
-          <MemoryGallery />
-          <AustraliaJourney />
-          <PersonalLetter />
-          <FriendshipCounter />
-          <FinalSurprise />
-          <SecretMessage />
-          <Footer />
-        </main>
+            {/* Main cinematic experience — immediately visible with zero blocking splash gate */}
+            <main className="relative z-10">
+              <HeroSection onStartJourney={handleStartJourney} />
+              <FriendshipTimeline />
+              <CollegeCorner />
+              <FunnyMemories />
+              <MemoryGallery />
+              <AustraliaJourney />
+              <PersonalLetter />
+              <FriendshipCounter />
+              <FinalSurprise onOpenLastWish={openLastWish} />
+              <SecretMessage />
+              <Footer />
+            </main>
+          </>
+        )}
 
         {/* Optional user-controlled ambient soundscape */}
         <MusicPlayer />

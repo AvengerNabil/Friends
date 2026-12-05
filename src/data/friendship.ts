@@ -285,7 +285,7 @@ export const friendshipConfig: FriendshipConfig = {
         emoji: '😂',
         teaser: 'One word, zero context, instant laughter.',
         revealNote:
-          '[Editable placeholder] Drop the one inside joke that still makes both of you lose it immediately.',
+          'আমরা দুইজনই হইলাম দুইটা লিভিং জোক্স 😂 নতুন করে আর জোক্স কি আসবে।\n- আমরা খালাতো ভাইয়ের ইনবক্স নিয়েও হাসছি\n- আমরা উত্তরা খালপারে গিয়েও হাসছি।\n  (if you know, know 😉)\n- আমরা কামাল ভাইরে নিয়েও হাসছি আবার আমরা ইব্রাহিম ভাইরে নিয়েও হাসছি 😂\n\nফুল জার্নিই জোক্স 🔥\nকখনো যদি মনে হয় জীবন থেকে হাসি কমে গেসে ডাক দিস!  জীবন নিয়ে আবারো হাসবো না হয়.....!',
         tag: 'Classified #01',
       },
       {
@@ -294,7 +294,7 @@ export const friendshipConfig: FriendshipConfig = {
         emoji: '🗣️',
         teaser: 'Serious talks that turned ridiculous in 10 seconds.',
         revealNote:
-          '[Editable placeholder] Add a real funny conversation or classic Sami quote here.',
+          'আব্বাসসসসসসসস, মারা খাওয়ার পর আমার কাছেই আসিস। এক প্লেট বিরিয়ানি খাওয়াবোনে 😂',
         tag: 'Classified #02',
       },
       {
@@ -303,7 +303,7 @@ export const friendshipConfig: FriendshipConfig = {
         emoji: '🛵',
         teaser: 'No plan, wrong turns, somehow the best day ever.',
         revealNote:
-          '[Editable placeholder] Write about one of your spontaneous plans that became legendary.',
+          'পুরো ৭ টা বছরই র‍্যান্ডম এডভেঞ্চার ছিলো। \nসেই রফিক স্যারের বাসার কোনা থেকে পাওয়ার প্ল্যান্ট রোড। \nতেজগাও থেকে বনানী। \nকালশী থেকে শের এ বাংলা নগর। \nহুটহাট বিজয় স্বরণী থেকে তেজগাও বা চন্দ্রিমা। \nসাতরাস্তা থেকে রিক্সায় সদরঘাট। \nসংসদ ভবনের সামনে বসে জীবন দেখা। \nকাঠগোলাপের ডাল নিয়ে হেটে নতুনবাজার। \nর‍্যান্ডমলি গুলশান বনানীর রাস্তায় হাটা।\nসবই তো এডভেঞ্চার। \n\nহাকিমউদ্দিন লঞ্চ ঘাট, নদীর পাড়, তেতুলিয়ায় লাফালাফি কোনটা বাদ দিবো?\n\nতবে এখন থেকে আমার লঞ্চে একা ৭/৮ ঘন্টা জার্নি করা লাগবে 🙁',
         tag: 'Classified #03',
       },
       {
@@ -312,7 +312,7 @@ export const friendshipConfig: FriendshipConfig = {
         emoji: '😤',
         teaser: 'Debating completely pointless topics like lawyers.',
         revealNote:
-          '[Editable placeholder] Mention the most ridiculous debate you two ever had.',
+          'আমরা কি আর্গুমেন্ট করসিলাম? তাও আবার সিলি? \nনাহ,  আমরা তর্ক করসি ঠিকি কিন্তু তা দুইজন দুইজনের ভালোর জন্য।  \nতবে যত যা ই কস, Messi is GOAT ✨',
         tag: 'Classified #04',
       },
       {
@@ -321,7 +321,7 @@ export const friendshipConfig: FriendshipConfig = {
         emoji: '💀',
         teaser: 'We agreed never to tell anyone else about this.',
         revealNote:
-          '[Editable placeholder] Add the legendary awkward moment you still tease each other about.',
+          'মিরপুরের রাস্তায় হাটো, রিক্সায় ঘুরো, কওনা 😏\nEmbarrassed হওয়া উচিত তোমার 😁',
         tag: 'Classified #05',
       },
       {
@@ -330,7 +330,7 @@ export const friendshipConfig: FriendshipConfig = {
         emoji: '🤝',
         teaser: 'Pure two-braincell brotherhood logic.',
         revealNote:
-          '[Editable placeholder] Add a ritual, look, or habit that literally nobody outside the two of you would understand.',
+          'আমার মত গুড ফর নাথিং রে যে সাত বছর ধরে বন্ধুর মত ট্রিট করে গেসোস এইটাই তো সেন্স মেক করেনা 😂',
         tag: 'Classified #06',
       },
     ],

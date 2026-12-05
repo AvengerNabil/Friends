@@ -81,7 +81,9 @@ function FunnyCard({
                 transition={{ duration: 0.3 }}
                 className="mt-3 rounded-2xl border border-cyanGlow-400/25 bg-cyanGlow-400/[0.07] p-4"
               >
-                <p className="text-sm leading-relaxed text-cyan-50">{item.revealNote}</p>
+                <p className="whitespace-pre-line break-words text-sm leading-relaxed text-cyan-50">
+                  {item.revealNote}
+                </p>
               </motion.div>
             )}
           </AnimatePresence>
